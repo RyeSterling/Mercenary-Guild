@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercenary Guild</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#151A21;--bg2:#1C232C;--card:#242D38;--acc:#B99A62;--acc2:#718DA5;--text:#F1F2F3;--mut:#A1AAB5;--line:#35404C;--ok:#6FA58A;--warn:#D2A45F;--bad:#C46D6D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;margin:0 0 .4em;line-height:1.2}
+h1{font-size:2rem;font-weight:700}h2{font-size:1.5rem;font-weight:600}h3{font-size:1.1rem;font-weight:600}strong,b{font-weight:600}
+a{color:var(--acc2);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);padding:.5rem .95rem;border-radius:6px;transition:border-color .15s,background .15s}
+button:hover{border-color:var(--acc2)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#151A21;font-weight:600}
+button.pri:hover{filter:brightness(1.08)}
+button.dng{color:var(--bad)}button.dng:hover{border-color:var(--bad)}
+button.gh{background:none;border-color:transparent}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+input:not([type=checkbox]),select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.55rem .7rem}
+textarea{min-height:88px;resize:vertical}
+input[type=checkbox]{accent-color:var(--acc)}
+label{display:block;font-size:.84rem;color:var(--mut);margin:.8rem 0 .3rem}
+.err{color:var(--bad);font-size:.8rem;min-height:1em}
+.mut{color:var(--mut)}.sm{font-size:.85rem}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.sb{justify-content:space-between}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.two{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.stat .n{font-size:1.9rem;font-weight:600;font-family:Newsreader,serif}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:.05rem .5rem;font-size:.78rem;color:var(--mut);margin:0 .3rem .3rem 0}
+.st{display:inline-block;border-radius:5px;padding:.05rem .55rem;font-size:.78rem;font-weight:600;border:1px solid;white-space:nowrap}
+.st.ok{color:var(--ok);border-color:var(--ok)}.st.warn{color:var(--warn);border-color:var(--warn)}.st.bad{color:var(--bad);border-color:var(--bad)}.st.info{color:var(--acc2);border-color:var(--acc2)}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin:.5rem 0}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.av{width:40px;height:40px;border-radius:50%;background:#2F3B48;color:var(--text);display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem;flex:none;border:1px solid var(--line)}
+.av.lg{width:84px;height:84px;font-size:1.6rem;margin-top:-42px;border:4px solid var(--bg2)}
+.list>*{border-bottom:1px solid var(--line);padding:.7rem 0}.list>*:last-child{border-bottom:0}
+.tabs{display:flex;gap:.2rem;border-bottom:1px solid var(--line);margin:1rem 0;flex-wrap:wrap}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:.5rem .8rem}
+.tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+table{width:100%;border-collapse:collapse}td,th{padding:.65rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{color:var(--mut);font-weight:500;font-size:.82rem}
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+.app.col{grid-template-columns:1fr}
+aside{background:var(--bg2);border-right:1px solid var(--line);padding:1.1rem .7rem;position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+aside .logo{flex:none}
+.snav{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:.25rem}
+.snav::-webkit-scrollbar{width:6px}.snav::-webkit-scrollbar-track{background:transparent}.snav::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}.snav::-webkit-scrollbar-thumb:hover{background:var(--acc2)}
+.sfoot{flex:none;border-top:1px solid var(--line);padding-top:.8rem;margin-top:.6rem}
+aside .logo{font-family:Newsreader,serif;font-size:1.2rem;padding:.2rem .5rem 1rem;white-space:nowrap}
+aside a{display:flex;gap:.65rem;align-items:center;color:var(--text);padding:.48rem .6rem;border-radius:6px;white-space:nowrap;transition:background .15s}
+aside a.on,aside a:hover{background:var(--card)}
+aside a.on{box-shadow:inset 2px 0 0 var(--acc)}
+.app.col aside{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem clamp(1rem,3vw,2rem);border-bottom:1px solid var(--line);background:var(--bg2);flex-wrap:wrap}
+.dot{background:var(--acc);color:#151A21;border-radius:99px;font-size:.7rem;padding:0 .35rem;font-weight:700;margin-left:.3rem}
+.menu{position:relative}
+.dd{position:absolute;right:0;top:110%;background:var(--card);border:1px solid var(--line);border-radius:8px;min-width:210px;display:none;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.dd.open{display:block}.dd button{display:block;width:100%;text-align:left;border:0;border-radius:0;background:none}
+.adm{background:var(--bg);border:1px solid var(--acc2);border-radius:8px;padding:.6rem .9rem;margin-bottom:1rem}
+main{padding:clamp(1rem,3vw,2rem);max-width:1120px;width:100%}
+.bnav{display:none}
+.land header,.land section{padding:3rem clamp(1rem,4vw,3rem);border-bottom:1px solid var(--line)}
+.land header{display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1rem,4vw,3rem)}
+.hero{padding-top:5rem!important}.hero h1{font-size:clamp(2rem,5vw,3.4rem);max-width:720px}.hero p{color:var(--mut);font-size:1.08rem;max-width:580px}
+.auth{max-width:460px;margin:5vh auto;padding:0 1rem}
+.modal{position:fixed;inset:0;background:rgba(8,10,14,.7);display:none;align-items:center;justify-content:center;padding:1rem;z-index:50}
+.modal.open{display:flex}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.3rem;max-width:580px;width:100%;max-height:90vh;overflow:auto}
+.toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:.55rem 1rem;border-radius:6px;display:none;z-index:60;white-space:nowrap}
+.toast.show{display:block}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin:.8rem 0}
+.steps div{font-size:.7rem;color:var(--mut);border-top:3px solid var(--line);padding-top:.35rem;line-height:1.3}
+.steps div.d{border-color:var(--ok);color:var(--text)}.steps div.c{border-color:var(--acc);color:var(--text);font-weight:600}
+@media(max-width:820px){
+  .app,.app.col{grid-template-columns:1fr}aside{display:none}
+  main{padding:1rem 1rem 5.5rem}.two{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(7,minmax(70px,1fr));overflow-x:auto}
+  .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--line);justify-content:space-around;padding:.35rem 0;z-index:30}
+  .bnav a{color:var(--text);font-size:.7rem;padding:.2rem .3rem}.bnav a.on{color:var(--acc)}
+  .top .hide-s{display:none}
+}
+.pwd{position:relative}.pwd input{padding-right:2.6rem}.eye{position:absolute;right:.35rem;top:50%;transform:translateY(-50%);border:0;background:none;padding:.3rem;line-height:0;color:var(--mut)}.eye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.lrow:last-child{border-bottom:0}.emb{width:40px;height:40px;border-radius:8px;background:#2F3B48;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none;border:1px solid var(--line)}.emb img{width:100%;height:100%;object-fit:cover}
+details.hbs summary{cursor:pointer;padding:.85rem 0;font-family:Newsreader,serif;font-size:1.08rem;border-bottom:1px solid var(--line);list-style:none}details.hbs summary::-webkit-details-marker{display:none}details.hbs[open] summary{color:var(--acc)}details.hbs p{margin:.7rem 0 1.1rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem}
+.cal .cell{min-height:74px;border:1px solid var(--line);border-radius:6px;padding:.3rem;font-size:.8rem;background:var(--card);overflow:hidden}
+.cal .hd{min-height:auto;border:0;background:none;text-align:center;color:var(--mut);padding:.2rem}
+.cal .out{opacity:.35}.cal .today{border-color:var(--acc)}
+.chip{display:block;text-align:left;font-size:.72rem;border:0;background:var(--bg2);padding:.15rem .3rem;border-radius:4px;margin-top:.2rem;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars{display:flex;align-items:flex-end;gap:.4rem;height:130px}.bars>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}.bars i{display:block;width:100%;background:var(--acc2);border-radius:3px 3px 0 0;min-height:2px}
+.hbar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.hbar i{display:block;height:100%;background:var(--acc2)}
+@media(max-width:820px){.cal{gap:.15rem}.cal .cell{min-height:56px;padding:.2rem}}
+.dbadge,.rbadge{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--c);color:var(--c);border-radius:6px;padding:.05rem .5rem;font-size:.8rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.dbadge{min-width:2.2rem;justify-content:center}
+.dbadge.hi,.rbadge.hi{box-shadow:0 0 0 1px var(--c),0 0 12px -3px var(--c)}
+.dbadge.solid{background:var(--c);color:#151A21}
+.rbadge b{font-weight:800}
+.rbadge.obs{background:#0c0b0a;color:#e9e4da;border-color:#6b6456;box-shadow:inset 0 0 0 1px #2a2620}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='mg-prod-v1',DAY=864e5;
+const RANK_LET=[['E','Recruit','#8b9099'],['D','Apprentice','#b0773f'],['C','Mercenary','#c8793a'],['B','Skilled Mercenary','#b8c2cc'],['A','Elite Mercenary','#d9b44a'],['S','Veteran Mercenary','#dfe9f1'],['S+','Master Mercenary','#a66bd6'],['SS','Legendary Mercenary','#d64545'],['SSS','Grandmaster','#0c0b0a']];
+const RANKS=RANK_LET.map(r=>r[1]);
+const RANK_EXP=[0,300,900,2000,4000,7500];
+const ROLE={member:'Member',manager:'Manager',gm:'Guild Master',sysadmin:'System Administrator'};
+const SPECS=[
+['Research & Information Gathering','Collecting and organizing public information, research and reports.'],
+['Community Assistance','Helping members and supporting community activities.'],
+['Strategy & Planning','Developing strategies, planning projects, proposing solutions.'],
+['Project Management','Organizing assignments, deadlines and team coordination.'],
+['Logistics & Resource Management','Organizing resources, schedules, supplies and requirements.'],
+['Technical & Development','Programming, website development and technical support.'],
+['Creative & Design','Graphic design, logos, UI/UX and multimedia production.'],
+['Writing & Documentation','Articles, reports, documentation and official announcements.'],
+['Communication & Public Relations','Community communication, member coordination and outreach.'],
+['Data Analysis','Analyzing information, organizing data and preparing summaries.'],
+['Moderation & Conflict Resolution','Upholding community standards and resolving disagreements.'],
+['Event Organization','Planning community events and managing their schedules.']];
+const SPEC=SPECS.map(s=>s[0]);
+const DIFF=['E','D','C','B','A','S','S+','SS','SSS'];
+const DIFF_DESC=['Very Easy','Easy','Moderate','Challenging','Hard','Very Hard','Extreme','Legendary','Catastrophic'];
+const DIFF_COL=['#8b9099','#6fa58a','#5f86c9','#4fc3d1','#a66bd6','#d4af37','#e08a3c','#d64545','#9b1c31'];
+const MTYPE=['Single assignment','Team project','Ongoing support','Research brief'];
+const LBL={pending:'Pending manager review',revision:'Revision requested',rejected:'Rejected by manager',forwarded:'Forwarded to Guild Master',gm_revision:'Guild Master requested revision',gm_rejected:'Rejected by Guild Master',published:'Approved – available',accepted:'Accepted',submitted:'Work submitted',completed:'Completed'};
+const TONE={pending:'warn',revision:'warn',forwarded:'info',gm_revision:'warn',rejected:'bad',gm_rejected:'bad',published:'ok',accepted:'info',submitted:'info',completed:'ok'};
+const STAGES=['Member submission','Manager review','Guild Master approval','Published','Accepted','Work submitted','Completed'];
+const STAGE={pending:1,revision:1,rejected:1,forwarded:2,gm_revision:2,gm_rejected:2,published:3,accepted:4,submitted:5,completed:6};
+const PAGES=[
+['dashboard','Dashboard','D',['member','manager','gm','sysadmin']],
+['board','Mission board','B',['member','manager','gm']],
+['mine','My missions','M',['member','manager','gm']],
+['propose','Submit proposal','+',['member','manager','gm']],
+['review','Mission review','R',['manager','gm']],
+['final','Final approvals','F',['gm']],
+['admin','Administration','A',['gm','sysadmin']],
+['directory','Directory','P',['member','manager','gm','sysadmin']],
+['guilds','Guilds','G',['member','manager','gm']],
+['leaderboards','Leaderboards','L',['member','manager','gm','sysadmin']],
+['workspace','Workspace','W',['member','manager','gm']],
+['calendar','Calendar','C',['member','manager','gm','sysadmin']],
+['analytics','Analytics','X',['manager','gm']],
+['portfolio','My portfolio','F',['member','manager','gm']],
+['activity','Activity','A',['member','manager','gm','sysadmin']],
+['announce','Announcements','O',['member','manager','gm','sysadmin']],
+['reports','Reports','R',['member','manager','gm']],
+['handbook','Handbook','H',['member','manager','gm','sysadmin']],
+['notifications','Notifications','N',['member','manager','gm','sysadmin']],
+['profile','My profile','U',['member','manager','gm']],
+['settings','Settings','S',['member','manager','gm','sysadmin']]];
+const SEED_GUILDS=[
+{id:'g1',name:'Research Circle',emblem:'◆',desc:'Collects, verifies and summarizes public information for members and partner groups.',leader:'Ines Calder',members:['Sable Orin','Eduard Vance']},
+{id:'g2',name:'Build Collective',emblem:'▲',desc:'Technical and creative contributors who ship websites, tools and visual work.',leader:'Corin Haze',members:['Rhys Calder','Hanna Brooks']},
+{id:'g3',name:'Civic Support Network',emblem:'●',desc:'Community assistance, events and volunteer coordination.',leader:'Mina Sorla',members:['Mina Sorla','Juno Pell']},
+{id:'g4',name:'Operations Guild',emblem:'✶',desc:'Project management, logistics and resource planning for shared initiatives.',leader:'Ilse Varr',members:['Ilse Varr','Wren Achterlo']}];
+const U=(id,name,email,pw,role,spec,sec,bio,exp,rep,done,guild)=>({id,name,email,pw,role,spec,sec,bio,exp,rep,done,guild,mine:{}});
+const SEED_USERS=[];
+const M=(id,title,desc,cat,req,type,diff,exp,rep,days,n,deliv,owner,status,taker,hist)=>({id,title,desc,cat,req,type,diff,exp,rep,deadline:Date.now()+days*DAY,n,deliv,instr:'',owner,status,taker:taker||null,created:Date.now()-(days>10?4:2)*DAY,history:hist||[]});
+const SEED_MISSIONS=[
+M('CM-1041','Source-check regional freight data','Verify figures in a public freight report and document any discrepancies with sources.',SPEC[0],SPEC[0],'Research brief',1,260,40,7,1,'Annotated source list and a one-page findings note.','MG-0118','published'),
+M('CM-1044','Accessible event signage pack','Design signage for the spring community meetup with clear contrast and readable type.',SPEC[6],SPEC[6],'Single assignment',1,300,45,10,1,'Three print-ready sign layouts in PDF and source files.','MG-0188','published'),
+M('CM-1047','Volunteer scheduling for the winter drive','Build a shift plan covering four weeks, with reminders and a swap process for volunteers.',SPEC[11],SPEC[3],'Team project',2,420,60,21,4,'Shift calendar, volunteer handbook and reminder schedule.','MG-0159','published'),
+M('CM-1050','Documentation audit for the member portal','Review existing help pages, flag outdated content and propose a revision plan.',SPEC[7],SPEC[7],'Single assignment',2,380,55,12,1,'Audit spreadsheet and revised outline for each page.','MG-0147','forwarded',null,[{at:Date.now()-DAY,by:'Jonas Reyes',from:LBL.pending,to:LBL.forwarded,note:'Scope is clear and the deliverables are realistic.'}]),
+M('CM-1053','Moderation playbook for community forums','Draft escalation steps and response templates for common member disagreements.',SPEC[10],SPEC[10],'Ongoing support',2,500,70,14,2,'Playbook document and template library.','MG-0170','pending'),
+M('CM-1056','Budget summary for the spring workshop','Summarize workshop costs by session and flag items over the approved limit.',SPEC[9],SPEC[9],'Single assignment',1,240,35,8,1,'One-page budget summary and cost table.','MG-0007','revision',null,[{at:Date.now()-2*DAY,by:'Jonas Reyes',from:LBL.pending,to:LBL.revision,note:'Add a cost breakdown for each session before forwarding.'}]),
+M('CM-1059','Community onboarding guide','Write a short guide that explains how new members create profiles and find missions.',SPEC[8],SPEC[8],'Research brief',0,200,30,9,1,'Two-page guide and a welcome message draft.','MG-0007','pending'),
+M('CM-1062','Member survey data cleanup','Remove duplicates from the spring survey and standardize the response categories.',SPEC[9],SPEC[9],'Single assignment',2,380,55,6,1,'Cleaned dataset and a short change log.','MG-0132','accepted','MG-0007'),
+M('CM-1065','Website accessibility review','Test the public site against accessibility basics and list fixes in priority order.',SPEC[5],SPEC[5],'Single assignment',3,900,150,12,1,'Issue list with severity ratings and suggested fixes.','MG-0163','completed','MG-0192')];
+const SEED_NOTES=[['mission','Your proposal CM-1059 is waiting for manager review.',1],['approval','CM-1041 was approved and published to the board.',2],['rank','You reached the rank of Apprentice.',3],['guild','Research Circle invited you to a team project.',4],['announce','Midwinter community events are now open for planning.',5],['mission','CM-1056 needs revision. Check the manager comment.',2],['approval','CM-1050 was forwarded to the Guild Master.',1],['announce','The member directory now shows primary and secondary expertise.',6]];
+
+const genKey=()=>'ADM-'+[0,1].map(()=>Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'X')).join('-');
+const EYE='<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF='<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a19.8 19.8 0 0 1 4.22-5.19M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 7 11 7a19.8 19.8 0 0 1-3.17 4.19M1 1l22 22"/></svg>';
+const PURPOSES=['Research and information-sharing community','Technical development group','Creative and design organization','Community assistance group','Strategic planning and project coordination','General collaboration group'];
+const APPS={pending:['Pending review','warn'],revision:['Revision requested','info'],approved:['Approved','ok'],rejected:['Rejected','bad']};
+const appPill=s=>`<span class="st ${APPS[s][1]}">${APPS[s][0]}</span>`;
+let emblemData=null;
+const tagOf=g=>g.tag||g.name.split(' ').map(w=>w[0]).join('').slice(0,4).toUpperCase();
+const gById=id=>S.guilds.find(g=>g.id===id);
+const gMembersU=g=>S.users.filter(u=>u.guild===g.id);
+const gDone=g=>gMembersU(g).reduce((a,x)=>a+x.done,0);
+const gLeader=g=>byId(g.leaderId)?.name||g.leader||'—';
+const gName=p=>gById(p.guild)?.name||'No guild';
+const emblemHTML=g=>(String(g.emblem||'').startsWith('data:'))?`<span class="emb"><img alt="" src="${g.emblem}"></span>`:`<span class="emb"><span>${esc(g.emblem||'◇')}</span></span>`;
+const REP_CATS=['Inappropriate mission proposal','Misconduct','Mission-related disagreement','Unprofessional behavior','Guild management concern','Other organizational issue'];
+const ANN_CATS=['General Updates','Organization Policies','Important Notices','New Guilds','Mission Opportunities','Events','Maintenance'];
+const RSTAT={submitted:['Submitted','info'],review:['Under review','info'],info:['Additional information requested','warn'],escalated:['Escalated','warn'],resolved:['Resolved','ok'],closed:['Closed','']};
+const rpill=x=>`<span class="st ${RSTAT[x][1]}">${RSTAT[x][0]}</span>`;
+const SEED_FEED=[
+{id:'F1',cat:'Guilds',title:'Research Circle reached 3,200 reputation',body:'The guild completed a run of source-verification missions this season.',at:Date.now()-2*DAY},
+{id:'F2',cat:'Missions',title:'Source-check regional freight data is open',body:'CM-1041 is now on the mission board for a single researcher.',at:Date.now()-3*DAY},
+{id:'F3',cat:'Members',title:'Corin Haze promoted to Veteran',body:'Recognized for sustained technical contributions. Approved by the Guild Master.',at:Date.now()-5*DAY},
+{id:'F4',cat:'Announcements',title:'Member directory now shows expertise',body:'Primary and secondary fields of expertise appear on member profiles.',at:Date.now()-6*DAY},
+{id:'F5',cat:'Events',title:'Midwinter volunteer planning opens',body:'Organizers can register teams for the midwinter community events.',at:Date.now()-8*DAY},
+{id:'F6',cat:'Guilds',title:'Operations Guild established',body:'The guild was approved and published to the Guild Directory.',at:Date.now()-12*DAY}];
+const SEED_ANN=[
+{id:'A1',title:'Quarterly review of the handbook',cat:'Organization Policies',body:'The handbook will be reviewed next month. Send suggested changes to your Guild Leader before the review date.',author:'Ines Calder',at:Date.now()-2*DAY,priority:'High',status:'Published',readBy:[]},
+{id:'A2',title:'Winter mission opportunities',cat:'Mission Opportunities',body:'Three community missions are being prepared for the winter season. Watch the mission board for openings.',author:'Jonas Reyes',at:Date.now()-4*DAY,priority:'Normal',status:'Published',readBy:[]},
+{id:'A3',title:'Maintenance window on Sunday',cat:'Maintenance',body:'The platform will be unavailable for a short maintenance window on Sunday morning.',author:'System Admin',at:Date.now()-9*DAY,priority:'Normal',status:'Archived',readBy:[]}];
+const SEED_HB={rev:Date.now()-30*DAY,sections:[
+{id:'purpose',title:'Organization purpose',body:'Mercenary Guild is a community network where independent professionals contribute research, design, technical work and coordination to shared missions.'},
+{id:'membership',title:'Membership requirements',body:'Members register an account and describe their expertise. Guild membership requires an application that the Guild Leader approves.'},
+{id:'responsibilities',title:'Member responsibilities',body:'Members meet the deadlines they accept, communicate changes early, and submit work that matches the mission brief.'},
+{id:'missions',title:'Mission guidelines',body:'Proposals are reviewed by a Manager for feasibility and legitimacy, then approved by the Guild Master before publication.'},
+{id:'guilds',title:'Guild establishment rules',body:'Guild proposals state a clear purpose and rules. The Guild Master approves each guild before it appears in the directory.'},
+{id:'leadership',title:'Leadership responsibilities',body:'Guild Leaders manage their guild, approve membership and appoint officers. Managers supervise missions and reports. The Guild Master holds final organizational authority.'},
+{id:'communication',title:'Communication standards',body:'Keep discussions respectful and on topic. Official notices come from authorized leadership only.'},
+{id:'conduct',title:'Conduct and professionalism',body:'Members act honestly, protect confidential information, and credit collaborators for their work.'},
+{id:'reporting',title:'Reporting and dispute procedures',body:'Concerns are submitted through Reports. A Manager reviews each report confidentially and may escalate serious cases to the Guild Master.'}]};
+const feedPush=(cat,title,body)=>{S.feed.unshift({id:'F'+Date.now(),cat,title,body,at:Date.now()})};
+function ensureNew(d){d.users.forEach(u=>{if(!u.rank){let k=0;RANK_EXP.forEach((e,i)=>{if((u.exp||0)>=e)k=i});u.rank=RANK_LET[k][0]}});d.events=d.events||SEED_EVENTS.map(x=>({...x}));d.pfo=d.pfo||{};d.users.forEach(u=>{if(!u.pf)u.pf=JSON.parse(JSON.stringify(SEED_PF[u.id]||{vis:'org',intro:'',skills:[],entries:[],ach:[]}))});d.feed=d.feed||SEED_FEED.map(x=>({...x}));d.ann=d.ann||SEED_ANN.map(x=>({...x,readBy:[...x.readBy]}));d.reports=d.reports||[];d.hb=d.hb||JSON.parse(JSON.stringify(SEED_HB));d.fopen=d.fopen||{};d.aopen=d.aopen||{};return d}
+const EVT_CATS=['Organization Events','Guild Meetings','Mission Deadlines','Training and Workshops','Recruitment Events','Announcements and Important Dates'];
+const TSTAT={not:['Not started',''],progress:['In progress','info'],done:['Completed','ok']};
+const PFCATS=['Research','Development','Design','Writing','Community Projects','Strategy and Planning','Project Management','Other Contributions'];
+const PFSTAT=['Completed','In progress','Planned'];
+const VIS={public:'Public (visible in the directory)',org:'Organization only',private:'Private (only you)'};
+const ymdOf=t=>{const z=new Date(t);return z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,'0')+'-'+String(z.getDate()).padStart(2,'0')};
+const ymdOff=n=>ymdOf(Date.now()+n*DAY);
+const ymdTs=d=>new Date(d+'T00:00').getTime();
+const SEED_EVENTS=[
+{id:'E1',title:'Monthly organization briefing',desc:'Update on guild growth, active missions and priorities for the coming month.',date:ymdOff(3),start:'18:00',end:'19:00',cat:EVT_CATS[0],org:'MG-0003',guild:null,mission:null,loc:'Online meeting',status:'active'},
+{id:'E2',title:'Research Circle planning meeting',desc:'Agenda: verification standards and sources for next quarter.',date:ymdOff(5),start:'10:00',end:'11:00',cat:EVT_CATS[1],org:'MG-0003',guild:'g1',mission:null,loc:'Meeting room B',status:'active'},
+{id:'E3',title:'CM-1050 documentation deadline',desc:'Final documentation audit is due.',date:ymdOff(6),start:'17:00',end:'18:00',cat:EVT_CATS[2],org:'MG-0021',guild:'g4',mission:'CM-1050',loc:'',status:'active'},
+{id:'E4',title:'Spreadsheet and data workshop',desc:'Hands-on session on cleaning and summarizing public datasets.',date:ymdOff(9),start:'14:00',end:'16:00',cat:EVT_CATS[3],org:'MG-0118',guild:'g1',mission:null,loc:'Meeting room B',status:'active'},
+{id:'E5',title:'Recruitment open evening',desc:'Introduction to the guild network and the application process.',date:ymdOff(12),start:'17:00',end:'18:30',cat:EVT_CATS[4],org:'MG-0021',guild:null,mission:null,loc:'Online meeting',status:'active'},
+{id:'E6',title:'Handbook review announcement',desc:'Revised handbook sections will be presented to members.',date:ymdOff(-4),start:'12:00',end:'12:30',cat:EVT_CATS[5],org:'MG-0003',guild:null,mission:null,loc:'',status:'active'}];
+const SEED_PF={
+'MG-0163':{vis:'public',intro:'Builds accessible websites and tools for community groups.',skills:['HTML and CSS','Accessibility audits','Vanilla JavaScript'],entries:[{id:'P1',title:'Accessible municipal event site',desc:'Redesigned an event listing site to meet WCAG AA contrast and keyboard navigation.',cat:'Development',role:'Lead developer',skills:['HTML and CSS','Accessibility audits'],date:ymdOff(-60),status:'Completed',link:''}],ach:[{id:'AC1',title:'Completed accessibility review CM-1065',kind:'verified',by:'Jonas Reyes',at:Date.now()-20*DAY},{id:'AC2',title:'Taught a web basics workshop',kind:'self',at:Date.now()-40*DAY}]},
+'MG-0007':{vis:'org',intro:'Former scout turned contract hunter. Prefers quiet jobs with clear pay.',skills:['Research','Data analysis'],entries:[],ach:[{id:'AC3',title:'Completed a survey cleanup mission',kind:'self',at:Date.now()-5*DAY}]}};
+const wsOf=u=>{u.ws=u.ws||{tasks:[],notes:[],saved:[],savedEv:[]};u.ws.savedEv=u.ws.savedEv||[];u.pf=u.pf||{vis:'org',intro:'',skills:[],entries:[],ach:[]};return u};
+let S=load();ensureNew(S);
+function seed(){return{v:4,users:[],missions:SEED_MISSIONS.map(m=>({...m})),invites:[],guilds:SEED_GUILDS.map(g=>({...g,requests:[],est:Date.now()-400*DAY})),guildApps:[],nopen:{},sess:null,adm:null,remember:false,
+  notes:SEED_NOTES.map((n,i)=>({id:i+1,t:n[0],txt:n[1],at:Date.now()-n[2]*DAY,read:false})),
+  act:[{txt:'Platform initialized',at:Date.now()-10*DAY,by:'System'}],prefs:{mission:true,guild:true,announce:true,email:false},f:{q:'',cat:'',diff:'',sort:'deadline',dq:'',ds:''},lb:'exp',nt:'all',rq:'pending',at:'users',mt:'proposals',gsel:null,col:false}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===4){d.sess=null;d.adm=null;if(!d.guilds)d.guilds=SEED_GUILDS.map(g=>({...g,requests:[],est:Date.now()-400*DAY}));if(!d.guildApps)d.guildApps=[];if(!d.nopen)d.nopen={};return d}}catch(e){}return seed()}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
+const av=(n,c='')=>`<span class="av ${c}">${esc(ini(n))}</span>`;
+const dt=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const dleft=t=>{const d=Math.ceil((t-Date.now())/DAY);return d<0?`${-d} day(s) overdue`:d===0?'Due today':`${d} day(s) left`};
+const sess=()=>S.users.find(u=>u.id===S.sess);
+const cur=()=>S.users.find(u=>u.id===(S.adm||S.sess));
+const byId=id=>S.users.find(u=>u.id===id);
+const nameOf=id=>byId(id)?.name||'Unknown';
+const pill=s=>`<span class="st ${TONE[s]||'info'}">${LBL[s]}</span>`;
+const rankOf=exp=>{let i=0;RANK_EXP.forEach((e,k)=>{if(exp>=e)i=k});return i};
+const rkIdx=u=>Math.max(0,RANK_LET.findIndex(r=>r[0]===(u.rank||'E')));
+const MILE=[300,900,2000,4000,7500,12000,18000,25000];
+const rinfo=u=>{const i=rkIdx(u),L=RANK_LET[i],exp=u.exp||0;const m=MILE.find(x=>x>exp);
+  return {i,letter:L[0],name:L[1],color:L[2],next:m?'next milestone':null,need:m?m-exp:0,pct:m?Math.round(exp/m*100):100}};
+const cnt=s=>S.missions.filter(m=>m.status===s).length;
+const activeFor=id=>S.missions.filter(m=>m.taker===id&&['accepted','submitted'].includes(m.status)).length;
+const can=(r)=>cur().role===r;
+function log(txt){S.act.unshift({txt,at:Date.now(),by:cur()?.name||'System'})}
+function notify(uid,t,txt){S.notes.unshift({id:Date.now(),uid,t,txt,at:Date.now(),read:false})}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2300)}
+function modal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('open')}
+function close(){$('#modal').classList.remove('open')}
+function setErr(f,k,m){const e=f.querySelector(`[data-e="${k}"]`);if(e)e.textContent=m||''}
+function setStatus(m,to,by,note){const from=m.status;m.status=to;m.history.unshift({at:Date.now(),by:by.name,from:LBL[from],to:LBL[to],note:note||''});log(`${m.id}: ${LBL[to]}`)}
+function unreadFor(){return S.notes.filter(n=>!n.read&&(!n.uid||n.uid===S.sess)).length}
+function notesFor(){return S.notes.filter(n=>!n.uid||n.uid===S.sess)}
+
+/* ---------- public ---------- */
+const PUB={
+landing(){const st=[[S.users.length-1,'Registered members'],[cnt('published'),'Missions available'],[S.guilds.length,'Active guilds'],[S.missions.filter(m=>m.status==='completed').length,'Completed missions']];
+  const pub=S.missions.filter(m=>m.status==='published').slice(0,3);
+  const steps=[['Propose','Members submit missions with clear requirements and deliverables.'],['Review','Managers check feasibility and legitimacy, then forward to the Guild Master.'],['Publish','The Guild Master gives final approval, and the mission appears on the board.'],['Deliver','Accepted members submit work, which is reviewed and recognized.']];
+  return `<div class="land"><header><strong style="font-family:Newsreader,serif;font-size:1.3rem">Mercenary Guild</strong>
+  <nav class="row"><a href="#/login">Member sign in</a><a href="#/adminlogin">Admin sign in</a><button class="pri" data-a="go" data-v="register">Create account</button></nav></header>
+  <section class="hero"><h1>RISE THROUGH YOUR OWN LEGACY.</h1>
+  <p>A community network where independent professionals offer research, design, technical work and coordination. Every mission is reviewed before it is published, so members can trust what they accept.</p>
+  <div class="row" style="margin-top:1.6rem"><button class="pri" data-a="go" data-v="register">Register as member</button><button data-a="go" data-v="login">Explore missions</button></div></section>
+  <section><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">${st.map(s=>`<div class="card stat"><div class="n">${s[0]}</div><div class="mut sm">${s[1]}</div></div>`).join('')}</div></section>
+  <section><h2>How missions work</h2><div class="grid">${steps.map(s=>`<div class="card"><h3>${s[0]}</h3><p class="mut sm">${s[1]}</p></div>`).join('')}</div></section>
+  <section><h2>Available missions</h2><div class="grid">${pub.map(m=>`<div class="card"><div class="mut sm">${m.id} · ${esc(m.cat)}</div><h3 style="margin-top:.3rem">${esc(m.title)}</h3><p class="mut sm">${dbadge(m.diff)} · ${m.exp} EXP · ${m.rep} reputation</p></div>`).join('')}</div></section>
+  <section style="border:0"><div class="mut sm">Mercenary Guild is an independent community network. Missions are proposed by members and approved through a manager and Guild Master review. All data in this demo is sample data.</div><div class="mut sm" style="margin-top:.5rem">© 2026 Mercenary Guild</div></section></div>`},
+login(){return `<div class="auth"><button class="gh" data-a="go" data-v="landing">← Back to home</button><h1>Member sign in</h1><p class="mut">Sign in to your member account.</p>
+  <form data-form="login" class="card" novalidate><label for="le">Email</label><input id="le" name="email" type="email" autocomplete="email"><div class="err" data-e="email"></div>
+  <label for="lp">Password</label><div class="pwd"><input id="lp" name="password" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye aria-label="Show password">${EYE}</button></div><div class="err" data-e="password"></div>
+  <div class="row sb" style="margin-top:.8rem"><label style="margin:0;display:flex;gap:.4rem;align-items:center"><input type="checkbox" name="remember"> Remember me</label><a href="#" data-a="forgot">Forgot password?</a></div>
+  <button class="pri" type="submit" style="width:100%;margin-top:1rem">Sign in</button></form>
+  <p class="mut" style="margin-top:1rem">New member? <a href="#/register">Create an account</a></p>
+  <p class="mut sm">Administrators sign in on the <a href="#/adminlogin">Admin sign-in page</a>.</p></div>`},
+adminlogin(){return `<div class="auth"><button class="gh" data-a="go" data-v="landing">← Back to home</button><h1>Administrator sign in</h1><p class="mut">For Managers, Guild Masters and System Administrators. Member accounts cannot sign in here.</p>
+  <form data-form="adminlogin" class="card" novalidate><label for="ae">Admin email</label><input id="ae" name="email" type="email" autocomplete="off"><div class="err" data-e="email"></div>
+  <label for="ap">Password</label><div class="pwd"><input id="ap" name="password" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="Show password">${EYE}</button></div><div class="err" data-e="password"></div>
+
+  <button class="pri" type="submit" style="width:100%;margin-top:1rem">Sign in as administrator</button></form>
+  <p class="mut" style="margin-top:1rem">Member? <a href="#/login">Member sign in</a></p></div>`},
+register(){return `<div class="auth"><button class="gh" data-a="go" data-v="landing">← Back to home</button><h1>Create a member account</h1><p class="mut">Member accounts are created here. Administrative accounts are issued separately by the Guild Master or System Administrator.</p>
+  <form data-form="register" class="card" novalidate>
+  <label for="ru">Username</label><input id="ru" name="username" maxlength="20"><div class="err" data-e="username"></div>
+  <label for="re">Email address</label><input id="re" name="email" type="email"><div class="err" data-e="email"></div>
+  <label for="rp">Password</label><div class="pwd"><input id="rp" name="password" type="password"><button type="button" class="eye" data-eye aria-label="Show password">${EYE}</button></div><div class="err" data-e="password"></div>
+  <label for="rc">Confirm password</label><div class="pwd"><input id="rc" name="confirm" type="password"><button type="button" class="eye" data-eye aria-label="Show password">${EYE}</button></div><div class="err" data-e="confirm"></div>
+  <label for="rs">Primary field of expertise</label><select id="rs" name="spec"><option value="">Choose one</option>${SPEC.map(s=>`<option>${esc(s)}</option>`).join('')}</select><div class="err" data-e="spec"></div>
+  <label for="rb">Short biography <span id="bc">0/200</span></label><textarea id="rb" name="bio" maxlength="200"></textarea><div class="err" data-e="bio"></div>
+  <label>Profile picture</label><div class="row"><span class="av lg" style="margin:0;width:60px;height:60px;font-size:1.2rem">?</span><span class="mut sm">Placeholder. Uploads are not available in this demo.</span></div>
+  <label style="display:flex;gap:.5rem;align-items:flex-start;margin-top:1rem;color:var(--text)"><input type="checkbox" name="terms"> <span>I accept the member terms and the mission conduct policy.</span></label><div class="err" data-e="terms"></div>
+  <button class="pri" type="submit" style="width:100%;margin-top:1rem">Create account</button></form>
+  <p class="mut" style="margin-top:1rem">Already registered? <a href="#/login">Sign in</a></p></div>`}};
+
+/* ---------- shell ---------- */
+function shell(route,title,body){
+  const u=cur(),n=unreadFor();
+  const links=PAGES.filter(p=>p[3].includes(u.role)).map(p=>`<a href="#/${p[0]}" class="${route===p[0]||(route.startsWith('mission/')&&p[0]==='board')?'on':''}"><span class="lbl">${p[1]}</span></a>`).join('');
+  const bn=PAGES.filter(p=>p[3].includes(u.role)).slice(0,5);
+  return `<div class="app ${S.col?'col':''}"><aside><div class="logo">Mercenary Guild</div><nav class="snav" aria-label="Main">${links}</nav><div class="sfoot"><div class="row" style="flex-wrap:nowrap"><span class="av" style="width:32px;height:32px;font-size:.75rem">${esc(ini(u.name))}</span><div style="min-width:0"><div class="sm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.name)}</div><div class="mut" style="font-size:.75rem">${ROLE[u.role]}</div></div></div><div class="row" style="margin-top:.5rem"><button class="gh" data-a="go" data-v="settings">Settings</button><button class="gh dng" data-a="logout">Sign out</button></div></div></aside>
+  <div style="min-width:0"><div class="top"><div class="row"><button class="gh" data-a="collapse" aria-label="Toggle sidebar">☰</button><strong style="font-family:Newsreader,serif;font-size:1.2rem">${title}</strong></div>
+  <div class="row"><span class="sm mut hide-s">${ROLE[u.role]}</span><button class="gh" data-a="go" data-v="notifications">Alerts${n?`<span class="dot">${n}</span>`:''}</button>
+  <div class="menu"><button class="gh" data-a="menu">${esc(u.name)} ▾</button>
+  <div class="dd" id="dd"><button data-a="go" data-v="profile">My profile</button><button data-a="go" data-v="settings">Settings</button><button class="dng" data-a="logout">Sign out</button></div></div></div></div>
+  <main>${body}</main></div>
+  <nav class="bnav">${bn.map(p=>`<a href="#/${p[0]}" class="${route===p[0]?'on':''}">${p[1].split(' ')[0]}</a>`).join('')}</nav></div>`}
+
+/* ---------- authed pages ---------- */
+const V={
+dashboard(){const u=cur();
+  if(u.role==='member'){const mine=Object.values(u.mine);const r=rinfo(u);const avail=S.missions.filter(m=>m.status==='published'&&m.owner!==u.id&&!m.taker).slice(0,3);
+    const myM=S.missions.filter(m=>m.owner===u.id).slice(0,4);
+    return {t:'Dashboard',b:`<h1>Welcome back, ${esc(u.name)}</h1><p class="mut sm">Member ID ${u.id} · ${r.name}</p>
+    <div class="grid stat" style="margin:1.4rem 0;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+    <div class="card"><div class="mut sm">Total EXP</div><div class="n">${u.exp}</div></div>
+    <div class="card"><div class="mut sm">Reputation</div><div class="n">${u.rep}</div></div>
+    <div class="card"><div class="mut sm">Completed</div><div class="n">${u.done}</div></div>
+    <div class="card"><div class="mut sm">Active missions</div><div class="n">${activeFor(u.id)}</div></div></div>
+    <div class="card" style="margin-bottom:1.4rem"><div class="row sb"><strong>${r.name}</strong><span class="mut sm">${r.next?`${r.need} EXP to ${r.next}`:'Highest rank reached'}</span></div><div class="bar"><i style="width:${r.pct}%"></i></div></div>
+    <div class="two"><div class="card"><div class="row sb"><h3>My proposals</h3><button data-a="go" data-v="propose">Submit proposal</button></div><div class="list">${myM.map(m=>`<div class="row sb"><span>${esc(m.title)}</span>${pill(m.status)}</div>`).join('')||'<p class="mut">No proposals yet.</p>'}</div></div>
+    <div class="card"><h3>Available missions</h3><div class="list">${avail.map(m=>`<div class="row sb"><span>${esc(m.title)}<br><span class="mut sm">${dbadge(m.diff)} · ${m.exp} EXP</span></span><button data-a="go" data-v="mission/${m.id}">View</button></div>`).join('')||'<p class="mut">Nothing available right now.</p>'}</div></div></div>`}}
+  if(u.role==='manager'){const q=[['pending','Pending review'],['revision','Revision requests'],['rejected','Rejected'],['forwarded','Forwarded to Guild Master']];
+    return {t:'Manager dashboard',b:`<h1>Manager dashboard</h1><p class="mut">Review proposals for feasibility and legitimacy before they reach the Guild Master.</p>
+    <div class="grid stat" style="margin:1.4rem 0">${q.map(x=>`<div class="card"><div class="mut sm">${x[1]}</div><div class="n">${cnt(x[0])}</div></div>`).join('')}</div>
+    <div class="row"><button class="pri" data-a="go" data-v="review">Open review queue</button></div>`}}
+  if(u.role==='gm'){const members=S.users.filter(x=>x.role==='member').length,mgrs=S.users.filter(x=>x.role==='manager').length;
+    const stats=[['Registered members',members],['Managers',mgrs],['Pending final approval',cnt('forwarded')],['Published missions',cnt('published')],['Active missions',S.missions.filter(m=>['accepted','submitted'].includes(m.status)).length],['Completed missions',cnt('completed')]];
+    return {t:'Guild Master',b:`<h1>Guild Master overview</h1><p class="mut">Final decisions on proposals and oversight of the organization.</p>
+    <div class="grid stat" style="margin:1.4rem 0">${stats.map(s=>`<div class="card"><div class="mut sm">${s[0]}</div><div class="n">${s[1]}</div></div>`).join('')}</div>
+    <div class="row"><button class="pri" data-a="go" data-v="final">Review final approvals</button><button data-a="go" data-v="admin">Manage managers</button></div>`}}
+  const ad=S.users.filter(x=>x.role!=='sysadmin').length;
+  return {t:'System administration',b:`<h1>System overview</h1><p class="mut">Accounts, roles and access. Mission decisions are not handled here.</p>
+  <div class="grid stat" style="margin:1.4rem 0"><div class="card"><div class="mut sm">Accounts</div><div class="n">${S.users.length}</div></div><div class="card"><div class="mut sm">Pending invitations</div><div class="n">${S.invites.filter(i=>i.status==='Sent').length}</div></div><div class="card"><div class="mut sm">Administrators</div><div class="n">${S.users.filter(x=>['gm','sysadmin'].includes(x.role)).length}</div></div></div>
+  <div class="row"><button class="pri" data-a="go" data-v="admin">Open administration</button></div>`}},
+
+board(){return {t:'Mission board',b:`<div class="row sb"><div><h1>Mission board</h1><p class="mut">Only missions approved by the Guild Master appear here. You can hold three active missions.</p></div><button class="pri" data-a="go" data-v="propose">Submit mission proposal</button></div>
+  <div class="card" style="margin:1rem 0"><div class="grid" style="grid-template-columns:2fr 1fr 1fr 1fr;gap:.6rem">
+  <input placeholder="Search title or ID" value="${esc(S.f.q)}" data-f="q" aria-label="Search">
+  <select data-f="cat" aria-label="Category"><option value="">All specializations</option>${SPEC.map(c=>`<option ${S.f.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+  <select data-f="diff" aria-label="Difficulty"><option value="">Any difficulty</option>${DIFF.map((d,i)=>`<option value="${i}" ${S.f.diff===String(i)?'selected':''}>${d}</option>`).join('')}</select>
+  <select data-f="sort" aria-label="Sort"><option value="deadline" ${S.f.sort==='deadline'?'selected':''}>Soonest deadline</option><option value="exp" ${S.f.sort==='exp'?'selected':''}>Highest EXP</option><option value="rep" ${S.f.sort==='rep'?'selected':''}>Highest reputation</option><option value="diffhi" ${S.f.sort==='diffhi'?'selected':''}>Difficulty, highest first</option><option value="difflo" ${S.f.sort==='difflo'?'selected':''}>Difficulty, lowest first</option></select></div></div>
+  <p class="mut sm" id="count"></p><div class="grid" id="list"></div>`}},
+
+mine(){const u=cur(),t=S.mt;const tabs=[['proposals','My proposals'],['accepted','Accepted missions']];
+  let list=t==='proposals'?S.missions.filter(m=>m.owner===u.id):S.missions.filter(m=>m.taker===u.id);
+  return {t:'My missions',b:`<h1>My missions</h1><div class="tabs">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-a="mt" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
+  <div class="list">${list.map(m=>`<div class="card" style="margin-bottom:.8rem"><div class="row sb"><span class="mut sm">${m.id}</span>${pill(m.status)}</div><h3 style="margin-top:.3rem">${esc(m.title)}</h3>${prog(m)}
+  <div class="row" style="margin-top:.6rem"><button data-a="go" data-v="mission/${m.id}">Open</button>${t==='accepted'&&m.status==='accepted'?`<button class="pri" data-a="submitw" data-v="${m.id}">Submit work</button>`:''}</div></div>`).join('')||`<p class="mut">${t==='proposals'?'You have not submitted any proposals.':'You have not accepted any missions.'}</p>`}</div>`}},
+
+propose(){const d=new Date(Date.now()+14*DAY).toISOString().slice(0,10);
+  return {t:'Submit proposal',b:`<h1>Submit a mission proposal</h1><p class="mut">Proposals are reviewed by a manager, then the Guild Master, before they reach the board.</p>
+  <form data-form="propose" class="card" novalidate style="max-width:760px">
+  <label for="pt">Mission title</label><input id="pt" name="title" maxlength="80"><div class="err" data-e="title"></div>
+  <label for="pd">Mission description</label><textarea id="pd" name="desc"></textarea><div class="err" data-e="desc"></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:0 1rem">
+  <div><label for="pc">Mission category</label><select id="pc" name="cat"><option value="">Choose</option>${SPEC.map(s=>`<option>${esc(s)}</option>`).join('')}</select><div class="err" data-e="cat"></div></div>
+  <div><label for="pr">Required specialization</label><select id="pr" name="req"><option value="">Choose</option>${SPEC.map(s=>`<option>${esc(s)}</option>`).join('')}</select><div class="err" data-e="req"></div></div>
+  <div><label for="py">Mission type</label><select id="py" name="type">${MTYPE.map(s=>`<option>${s}</option>`).join('')}</select></div>
+  <div><label for="pf">Difficulty level</label><select id="pf" name="diff">${DIFF.map((s,i)=>`<option value="${i}">${s} · ${DIFF_DESC[i]}</option>`).join('')}</select></div>
+  <div><label for="pe">Estimated deadline</label><input id="pe" name="deadline" type="date" value="${d}"><div class="err" data-e="deadline"></div></div>
+  <div><label for="pp">Required participants</label><input id="pp" name="n" type="number" min="1" max="20" value="1"><div class="err" data-e="n"></div></div>
+  <div><label for="px">Proposed EXP reward</label><input id="px" name="exp" type="number" min="0" max="2000" value="200"><div class="err" data-e="exp"></div></div>
+  <div><label for="pq">Proposed reputation</label><input id="pq" name="rep" type="number" min="0" max="300" value="30"><div class="err" data-e="rep"></div></div></div>
+  <label for="pl">Expected deliverables</label><textarea id="pl" name="deliv"></textarea><div class="err" data-e="deliv"></div>
+  <label for="pi">Additional instructions (optional)</label><textarea id="pi" name="instr"></textarea>
+  <div class="row" style="justify-content:flex-end;margin-top:1.2rem"><button type="button" data-a="go" data-v="board">Cancel</button><button class="pri" type="submit">Submit for manager review</button></div></form>`}},
+
+review(){const q=S.rq;const tabs=[['pending','Pending review'],['revision','Revision requested'],['forwarded','Forwarded to Guild Master'],['rejected','Rejected']];
+  const list=S.missions.filter(m=>m.status===q||(q==='pending'&&m.status==='pending'));
+  return {t:'Mission review',b:`<h1>Mission review</h1><p class="mut">Check requirements, feasibility and legitimacy. Request changes, reject, or forward to the Guild Master.</p>
+  <div class="tabs">${tabs.map(x=>`<button class="${q===x[0]?'on':''}" data-a="rq" data-v="${x[0]}">${x[1]} (${cnt(x[0])})</button>`).join('')}</div>
+  <div class="card" style="overflow:auto"><table><tr><th>ID</th><th>Mission</th><th>Submitted by</th><th>Status</th><th></th></tr>
+  ${list.map(m=>`<tr><td class="mut sm">${m.id}</td><td>${esc(m.title)}</td><td>${esc(nameOf(m.owner))}</td><td>${pill(m.status)}</td><td><button data-a="go" data-v="mission/${m.id}">Review</button></td></tr>`).join('')||'<tr><td colspan="5" class="mut">Nothing in this queue.</td></tr>'}</table></div>`}},
+
+final(){const t=S.ft||'missions';const tabs=[['missions','Mission approvals'],['guilds','Guild applications']];
+  const missions=S.missions.filter(m=>m.status==='forwarded'||m.status==='gm_revision');
+  const apps=S.guildApps.slice().sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||b.submitted-a.submitted);
+  const body=t==='missions'?`<div class="list card">${missions.map(m=>{const last=m.history.find(h=>h.to===LBL.forwarded)||m.history[0];return `<div class="row sb" style="padding:.8rem 0"><div style="flex:1;min-width:220px"><div class="mut sm">${m.id} · ${esc(m.cat)} · ${dbadge(m.diff)}</div><strong>${esc(m.title)}</strong><div class="mut sm">Manager note: ${esc(last?.note||'None')}</div></div><div class="row">${pill(m.status)}<button class="pri" data-a="go" data-v="mission/${m.id}">Decide</button></div></div>`}).join('')||'<p class="mut">No missions waiting for final approval.</p>'}</div>`
+    :`<div class="card" style="padding:.4rem 1.1rem">${apps.map(a=>`<div class="lrow"><div><strong>${esc(a.name)}</strong> <span class="mut sm">[${esc(a.tag)}] · ${esc(nameOf(a.applicant))} · ${dt(a.submitted)}</span></div><div class="row">${appPill(a.status)}<button data-a="appreview" data-v="${a.id}">View application</button></div></div>`).join('')||'<p class="mut">No guild applications yet.</p>'}</div>`;
+  return {t:'Final approvals',b:`<h1>Final approvals</h1><div class="tabs">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-a="ft" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>${body}`}},
+admin(){const u=cur(),t=S.at;const canRole=u.role==='sysadmin';
+  const tabs=[['users','Users and roles'],['invites','Manager invitations'],['logs','Activity logs']];
+  if(canRole)tabs.splice(2,0,['create','Create admin account']);
+  let body='';
+  if(t==='users')body=`<div class="card" style="overflow:auto"><table><tr><th>Name</th><th>Email</th><th>Role</th><th>Rank</th><th>Status</th></tr>${S.users.map(x=>`<tr><td>${esc(x.name)}</td><td class="mut sm">${esc(x.email||'—')}</td><td>${canRole&&x.id!==u.id?`<select data-role="${x.id}" style="width:auto">${Object.entries(ROLE).map(r=>`<option value="${r[0]}" ${x.role===r[0]?'selected':''}>${r[1]}</option>`).join('')}</select>`:ROLE[x.role]}</td><td>${['gm','sysadmin'].includes(u.role)?`<select data-rank="${x.id}" style="width:auto">${RANK_LET.map(r=>`<option value="${r[0]}" ${rinfo(x).letter===r[0]?'selected':''}>${r[0]} · ${r[1]}</option>`).join('')}</select>`:esc(rinfo(x).letter+' · '+rinfo(x).name)}</td><td><span class="st ok">Active</span></td></tr>`).join('')}</table></div>
+  <p class="mut sm" style="margin-top:.8rem">${canRole?'Role changes take effect immediately. The last System Administrator cannot be demoted.':'Only a System Administrator can change roles.'}</p>`;
+  if(t==='invites')body=`<div class="two"><div class="card"><h3>Invite a manager</h3><p class="mut sm">Managers review proposals. Invitations are sent by the Guild Master or System Administrator.</p>
+    <form data-form="invite" novalidate><label for="ie">Email</label><input id="ie" name="email" type="email"><div class="err" data-e="email"></div>
+    <label for="in">Name</label><input id="in" name="name" maxlength="40"><div class="err" data-e="name"></div>
+    <button class="pri" type="submit" style="margin-top:1rem">Send invitation</button></form></div>
+    <div class="card"><h3>Invitation status</h3><div class="list">${S.invites.map(i=>`<div class="row sb"><div><div>${esc(i.name)}</div><div class="mut sm">${esc(i.email)} · by ${esc(i.by)} · ${dt(i.at)}</div></div><div class="row"><span class="st ${i.status==='Accepted'?'ok':'warn'}">${i.status}</span></div></div>`).join('')||'<p class="mut">No invitations sent yet.</p>'}</div></div></div>
+    <p class="mut sm" style="margin-top:1rem">Duplicate invitations and accounts are blocked. In a live system, acceptance and credentials are handled by the server.</p>`;
+if(t==='create')body=canRole?`<div class="card" style="max-width:560px"><h3>Create administrative account</h3><p class="mut sm">Each administrative account receives its own secret key, shown once after creation.</p><form data-form="createadmin" novalidate>
+  <label for="cn">Full name</label><input id="cn" name="name" maxlength="40"><div class="err" data-e="name"></div>
+  <label for="ce">Email</label><input id="ce" name="email" type="email"><div class="err" data-e="email"></div>
+  <label for="cr">Role</label><select id="cr" name="role"><option value="manager">Manager</option><option value="gm">Guild Master</option></select><div class="err" data-e="role"></div>
+  <label for="cp">Temporary password</label><div class="pwd"><input id="cp" name="password" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="Show password">${EYE}</button></div><div class="err" data-e="password"></div>
+  <button class="pri" type="submit" style="margin-top:1rem">Create account and issue key</button></form></div>`:'<p class="mut">Only a System Administrator can create administrative accounts.</p>';
+  if(t==='logs')body=`<div class="card" style="overflow:auto"><table><tr><th>When</th><th>By</th><th>Event</th></tr>${S.act.slice(0,60).map(a=>`<tr><td class="mut sm">${dt(a.at)}</td><td>${esc(a.by)}</td><td>${esc(a.txt)}</td></tr>`).join('')}</table></div>`;
+  return {t:'Administration',b:`<h1>Administration</h1><div class="tabs">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-a="at" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>${body}`}},
+
+directory(){const f=S.f;return {t:'Directory',b:`<div class="row sb"><div><h1>Mercenary directory</h1><p class="mut">Highest reputation first. Open a profile for details.</p></div></div>
+  <div class="card" style="margin:1rem 0"><div class="grid" style="grid-template-columns:2fr 1fr 1fr 1fr;gap:.6rem">
+  <input placeholder="Search by name or ID" value="${esc(f.dq)}" data-f="dq" aria-label="Search">
+  <select data-f="ds" aria-label="Specialization"><option value="">All specializations</option>${SPEC.map(s=>`<option ${f.ds===s?'selected':''}>${esc(s)}</option>`).join('')}</select>
+  <select data-f="dr" aria-label="Rank"><option value="">All ranks</option>${RANKS.map(r=>`<option ${f.dr===r?'selected':''}>${r}</option>`).join('')}</select>
+  <select data-f="dsort" aria-label="Sort"><option value="rep" ${!f.dsort||f.dsort==='rep'?'selected':''}>Reputation</option><option value="exp" ${f.dsort==='exp'?'selected':''}>EXP</option><option value="name" ${f.dsort==='name'?'selected':''}>Name A to Z</option></select></div></div>
+  <p class="mut sm" id="dcount"></p><div class="card" id="list" style="padding:.4rem 1.1rem"></div>
+  <div style="text-align:center;margin-top:1rem"><button id="more" data-a="more" data-v="dir">Load more</button></div>`}},
+guilds(){const f=S.f;const mine=S.guildApps.filter(a=>a.applicant===S.sess);
+  return {t:'Guilds',b:`<div class="row sb"><div><h1>Guilds</h1><p class="mut">Highest reputation first. Open a guild to see its leadership, members and rules.</p></div><button class="pri" data-a="newguild">Create a guild</button></div>
+  ${mine.length?`<h3 style="margin-top:1.4rem">My applications</h3><div class="card" style="padding:.4rem 1.1rem">${mine.map(a=>`<div class="lrow"><div><strong>${esc(a.name)}</strong> <span class="mut sm">[${esc(a.tag)}] · submitted ${dt(a.submitted)}</span></div><div class="row">${appPill(a.status)}<button data-a="appview" data-v="${a.id}">View</button>${a.status==='revision'?`<button class="pri" data-a="appedit" data-v="${a.id}">Edit and resubmit</button>`:''}</div></div>`).join('')}</div>`:''}
+  <div class="grid" style="grid-template-columns:2fr 1fr;margin:1.4rem 0 .8rem"><input placeholder="Search by name or tag" value="${esc(f.gq)}" data-f="gq" aria-label="Search guilds"><select data-f="gsort" aria-label="Sort"><option value="rep" ${!f.gsort||f.gsort==='rep'?'selected':''}>Reputation</option><option value="members" ${f.gsort==='members'?'selected':''}>Members</option><option value="done" ${f.gsort==='done'?'selected':''}>Completed missions</option><option value="est" ${f.gsort==='est'?'selected':''}>Recently established</option></select></div>
+  <p class="mut sm" id="gcount"></p><div class="card" id="list" style="padding:.4rem 1.1rem"></div>
+  <div style="text-align:center;margin-top:1rem"><button id="more" data-a="more" data-v="guilds">Load more</button></div>`}},
+leaderboards(){const t=S.lb;const tabs=[['exp','EXP'],['done','Completed missions'],['rep','Reputation'],['guild','Guilds']];let body;
+  if(t==='guild'){body=`<table><tr><th>#</th><th>Guild</th><th>Members</th></tr>${S.guilds.map((g,i)=>`<tr><td>${i+1}</td><td>${g.emblem} ${esc(g.name)}</td><td>${g.members.length+S.users.filter(x=>x.guild===g.id&&!g.members.includes(x.name)).length}</td></tr>`).join('')}</table>`}
+  else{const rows=S.users.filter(x=>x.role!=='sysadmin').sort((a,b)=>b[t]-a[t]).slice(0,10);
+    body=`<table><tr><th>#</th><th>Member</th><th>Rank</th><th>EXP</th><th>Reputation</th><th>Completed</th></tr>${rows.map((p,i)=>`<tr ${p.id===S.sess?'style="color:var(--acc)"':''}><td>${i+1}</td><td>${av(p.name)} ${esc(p.name)}</td><td>${rbadge(p)}</td><td>${p.exp}</td><td>${p.rep}</td><td>${p.done}</td></tr>`).join('')}</table>`}
+  return {t:'Leaderboards',b:`<h1>Leaderboards</h1><div class="tabs">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-a="lb" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="card" style="overflow:auto">${body}</div>`}},
+
+notifications(){const f=S.nt;const map={mission:'Missions',approval:'Approvals',rank:'Rank',guild:'Guild',announce:'Announcements'};
+  const list=notesFor().filter(n=>f==='all'||n.t===f);
+  const day=t=>{const d=Date.now()-t;return d<DAY?'Today':d<2*DAY?'Yesterday':'Earlier'};
+  const groups=['Today','Yesterday','Earlier'].map(g=>[g,list.filter(n=>day(n.at)===g)]).filter(x=>x[1].length);
+  return {t:'Notifications',b:`<div class="row sb"><h1>Notifications</h1><button data-a="readall">Mark all read</button></div>
+  <div class="tabs">${[['all','All'],...Object.entries(map)].map(x=>`<button class="${f===x[0]?'on':''}" data-a="nt" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
+  ${groups.map(([g,items])=>`<h3 style="margin-top:1.2rem;font-size:1rem" class="mut">${g}</h3><div class="card list">${items.map(n=>{const open=S.nopen[n.id];return `<div style="opacity:${n.read?.65:1}"><div class="row sb" style="align-items:flex-start"><div style="flex:1;min-width:0"><span class="tag">${map[n.t]||'Update'}</span><div style="${open?'':'white-space:nowrap;overflow:hidden;text-overflow:ellipsis'}">${esc(n.txt)}</div><div class="mut sm">${dt(n.at)}</div></div><div class="row"><button class="gh" data-a="nopen" data-v="${n.id}">${open?'Collapse':'Open'}</button><button class="gh" data-a="note" data-v="${n.id}">${n.read?'Mark unread':'Mark read'}</button></div></div></div>`}).join('')}</div>`).join('')||'<p class="mut">Nothing in this category.</p>'}`}},
+profile(){const u=cur(),r=rinfo(u),g=S.guilds.find(x=>x.id===u.guild);
+  const ach=[['First mission submitted',S.missions.some(m=>m.owner===u.id)],['Trusted contributor',u.rep>=100],['Completed 25 missions',u.done>=25],['Guild member',!!u.guild]];
+  return {t:'My profile',b:`<div style="height:120px;background:var(--bg2);border:1px solid var(--line);border-radius:10px"></div><div style="padding:0 1.2rem"><div class="row sb" style="align-items:flex-end">${av(u.name,'lg')}<button data-a="editprof">Edit profile</button></div>
+  <h1 style="margin-top:.6rem">${esc(u.name)}</h1><p class="mut sm">${u.id} · ${ROLE[u.role]}${g?' · '+esc(g.name):''}</p>
+  <div class="row" style="margin:.5rem 0"><span class="tag" style="color:var(--acc);border-color:var(--acc)">Primary: ${esc(u.spec||'—')}</span>${(u.sec||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
+  <p style="max-width:640px">${esc(u.bio)}</p></div>
+  <div class="grid stat" style="margin:1.4rem 0;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><div class="card"><div class="mut sm">Total EXP</div><div class="n">${u.exp}</div></div><div class="card"><div class="mut sm">Reputation</div><div class="n">${u.rep}</div></div><div class="card"><div class="mut sm">Completed</div><div class="n">${u.done}</div></div></div>
+  <div class="card" style="margin-bottom:1.4rem"><div class="row sb"><strong>${r.name}</strong><span class="mut sm">${r.next?`${r.need} EXP to ${r.next}`:'Highest rank'}</span></div><div class="bar"><i style="width:${r.pct}%"></i></div></div>
+  <div class="two"><div class="card"><h3>Achievements</h3><div class="list">${ach.map(a=>`<div class="row sb"><span>${a[0]}</span><span class="st ${a[1]?'ok':''}" style="${a[1]?'':'color:var(--mut)'}">${a[1]?'Earned':'Locked'}</span></div>`).join('')}</div></div>
+  <div class="card"><h3>Activity history</h3><div class="list">${S.act.filter(a=>a.by===u.name).slice(0,6).map(a=>`<div>${esc(a.txt)}<div class="mut sm">${dt(a.at)}</div></div>`).join('')||'<p class="mut">No activity yet.</p>'}</div></div></div>`}},
+
+settings(){const p=S.prefs,u=cur(),sessU=sess();
+  const pref=(k,l)=>`<label style="display:flex;gap:.6rem;align-items:center;margin:.5rem 0;color:var(--text)"><input type="checkbox" data-pref="${k}" ${p[k]?'checked':''}> ${l}</label>`;
+  return {t:'Settings',b:`<h1>Settings</h1>
+  <div class="card" style="max-width:600px;margin-bottom:1.1rem"><h3>Notifications</h3>${pref('mission','Mission status changes')}${pref('guild','Guild invitations and activity')}${pref('announce','Organization announcements')}${pref('email','Email me a weekly summary')}</div>
+  <div class="card" style="max-width:600px;margin-bottom:1.1rem"><h3>Session</h3><p class="mut sm">Signed in as ${esc(sessU.email)}</p><button class="dng" data-a="logout">Sign out</button></div>
+  `}}};
+
+/* ---------- directory, guilds, profiles, applications ---------- */
+const mRow=p=>`<div class="lrow"><div class="row">${av(p.name)}<div><div><strong>${esc(p.name)}</strong> <span class="mut sm">${p.id}</span></div><div class="mut sm">${rbadge(p)} · ${esc(p.spec||'—')}</div></div></div><div class="row"><span class="sm">${p.rep} reputation</span><button data-a="prof" data-v="${p.id}">View profile</button></div></div>`;
+const guildRow=g=>`<div class="lrow"><div class="row">${emblemHTML(g)}<div><div><strong>${esc(g.name)}</strong> <span class="mut sm">${esc(tagOf(g))}</span></div><div class="mut sm">Led by ${esc(gLeader(g))} · ${gMembersU(g).length} members · ${esc(g.spec||'Mixed expertise')}</div></div></div><div class="row"><span class="sm">${g.rep} reputation</span><button data-a="go" data-v="guild/${g.id}">View guild</button></div></div>`;
+function dirData(){const f=S.f;const l=S.users.filter(u=>u.role!=='sysadmin'&&(!f.dq||(u.name+u.id).toLowerCase().includes(f.dq.toLowerCase()))&&(!f.ds||u.spec===f.ds)&&(!f.dr||rinfo(u).name===f.dr));
+  const k={rep:(a,b)=>b.rep-a.rep,exp:(a,b)=>b.exp-a.exp,name:(a,b)=>a.name.localeCompare(b.name)}[f.dsort||'rep'];return l.sort(k)}
+function dirRender(){const f=S.f,l=dirData(),n=S.dl||12;const list=$('#list');if(!list)return;
+  list.innerHTML=l.slice(0,n).map(mRow).join('')||'<p class="mut">No members match that search.</p>';
+  const m=$('#more');if(m)m.style.display=l.length>n?'':'none';
+  $('#dcount').textContent=`${l.length} member(s) · Sorted by ${{rep:'reputation, highest first',exp:'EXP, highest first',name:'name, A to Z'}[f.dsort||'rep']}`}
+function guildsRender(){const f=S.f;const list=$('#list');if(!list)return;
+  let l=S.guilds.filter(g=>!f.gq||(g.name+tagOf(g)).toLowerCase().includes(f.gq.toLowerCase()));
+  const k={rep:(a,b)=>b.rep-a.rep,members:(a,b)=>gMembersU(b).length-gMembersU(a).length,done:(a,b)=>gDone(b)-gDone(a),est:(a,b)=>b.est-a.est}[f.gsort||'rep'];l.sort(k);
+  const n=S.gl||12;list.innerHTML=l.slice(0,n).map(guildRow).join('')||'<p class="mut">No guilds match that search.</p>';
+  const m=$('#more');if(m)m.style.display=l.length>n?'':'none';
+  $('#gcount').textContent=`${l.length} guild(s) · Sorted by ${{rep:'reputation, highest first',members:'members, most first',done:'completed missions, most first',est:'most recently established'}[f.gsort||'rep']}`}
+function profileModal(id){const p=byId(id);if(!p)return;const t=S.pt||'personal',r=rinfo(p);
+  const tabs=[['personal','Personal'],['pro','Professional'],['perf','Performance'],['ach','Achievements']];
+  const ach=[['First mission submitted',S.missions.some(m=>m.owner===p.id)],['Trusted contributor',p.rep>=100],['Completed 25 missions',p.done>=25],['Guild member',!!p.guild]];
+  const panes={
+    personal:`<div class="list sm"><div><span class="mut">Username</span> · ${esc(p.name)}</div><div><span class="mut">Mercenary ID</span> · ${p.id}</div><div><span class="mut">Registered</span> · ${dt(p.joined||Date.now()-180*DAY)}</div></div><p style="margin-top:.8rem">${esc(p.bio)}</p>`,
+    pro:`<div class="list sm"><div><span class="mut">Primary specialization</span> · ${esc(p.spec||'—')}</div><div><span class="mut">Secondary specializations</span> · ${(p.sec||[]).length?(p.sec).map(x=>esc(x)).join(', '):'None'}</div><div><span class="mut">Guild</span> · ${esc(gName(p))}</div></div>`,
+    perf:`<div class="list sm"><div><span class="mut">Current rank</span> · ${r.name}</div><div><span class="mut">EXP</span> · ${p.exp}${r.next?` · ${r.need} to ${r.next}`:''}</div><div><span class="mut">Reputation</span> · ${p.rep}</div><div><span class="mut">Completed missions</span> · ${p.done}</div></div>`,
+    ach:`<div class="list sm">${ach.map(a=>`<div class="row sb"><span>${a[0]}</span><span class="${a[1]?'st ok':'mut'}">${a[1]?'Earned':'Locked'}</span></div>`).join('')}</div><h3 style="margin-top:1rem;font-size:1rem">Contribution history</h3><div class="list sm">${S.act.filter(a=>a.by===p.name).slice(0,5).map(a=>`<div>${esc(a.txt)} <span class="mut">· ${dt(a.at)}</span></div>`).join('')||'<p class="mut">No recorded contributions yet.</p>'}</div>`};
+  modal(`<div class="row sb" style="align-items:flex-start"><div class="row">${av(p.name)}<div><h2 style="margin:0">${esc(p.name)}</h2><span class="mut sm">${p.id} · ${r.name}</span></div></div><div class="row"><button data-a="go" data-v="portfolio/${p.id}">View portfolio</button><button class="gh" data-a="close">Close</button></div></div>
+  <div class="tabs" style="margin-top:1rem">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-a="ptab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div>${panes[t]}</div>`)}
+function guildPage(id){const g=gById(id);if(!g)return {t:'Guild',b:'<p class="mut">Guild not found.</p>'};
+  const u=sess(),tab=S.gt||'overview',inG=u.guild===g.id,isLead=g.leaderId===u.id||g.leader===u.name,mem=gMembersU(g);
+  const pend=(g.requests||[]).filter(r=>r.status==='pending');
+  const action=inG?'':u.guild?`<span class="sm mut">Leave your current guild to apply.</span>`:pend.some(r=>r.uid===u.id)?`<button disabled>Request sent</button>`:`<button class="pri" data-a="gjoin" data-v="${g.id}">Apply to join</button>`;
+  const tabs=[['overview','Overview'],['leadership','Leadership'],['members','Members'],['performance','Performance'],['rules','Rules']];
+  const panes={
+    overview:`<div class="list sm"><div><span class="mut">Guild ID</span> · ${g.id}</div><div><span class="mut">Established</span> · ${dt(g.est)}</div><div><span class="mut">Primary specialization</span> · ${esc(g.spec||'—')}</div><div><span class="mut">Intended community</span> · ${esc(g.community||'—')}</div></div><h3 style="margin-top:1rem;font-size:1rem">About</h3><p>${esc(g.desc)}</p><h3 style="font-size:1rem">Purpose</h3><p>${esc(g.purpose||g.desc)}</p>`,
+    leadership:`<div class="list sm"><div><span class="mut">Guild leader</span> · ${esc(gLeader(g))}</div><div><span class="mut">Officers</span> · ${mem.filter(x=>x.role==='manager').map(x=>esc(x.name)).join(', ')||'None assigned'}</div></div>${isLead?`<h3 style="margin-top:1rem;font-size:1rem">Membership requests</h3><div class="list">${pend.map(r=>`<div class="row sb"><span>${esc(r.name)} <span class="mut sm">· ${dt(r.at)}</span></span><div class="row"><button class="pri" data-a="gacc" data-v="${g.id}|${r.uid}">Accept</button><button class="dng" data-a="gdec" data-v="${g.id}|${r.uid}">Decline</button></div></div>`).join('')||'<p class="mut sm">No pending requests.</p>'}</div>`:''}`,
+    members:`<div class="list">${mem.map(x=>`<div class="row sb"><span>${av(x.name)} ${esc(x.name)} <span class="mut sm">${esc(x.spec||'')}</span></span><span class="mut sm">${rbadge(x)}${x.id===g.leaderId||x.name===g.leader?' · Leader':''}</span></div>`).join('')||'<p class="mut">No members yet.</p>'}</div>`,
+    performance:`<div class="list sm"><div><span class="mut">Guild reputation</span> · ${g.rep}</div><div><span class="mut">Completed missions</span> · ${gDone(g)}</div><div><span class="mut">Members</span> · ${mem.length}</div></div><h3 style="margin-top:1rem;font-size:1rem">Achievements</h3><div>${(g.ach||[]).map(a=>`<span class="tag">${esc(a)}</span>`).join('')||'<span class="mut sm">None yet.</span>'}</div>`,
+    rules:`<p style="white-space:pre-line">${esc(g.rules||'No rules published yet.')}</p>`};
+  return {t:g.name,b:`<div class="mut sm"><a href="#/guilds">Guilds</a> › ${esc(g.name)}</div>
+  <div class="row sb" style="margin:.8rem 0 1rem"><div class="row">${emblemHTML(g)}<div><h1 style="margin:0">${esc(g.name)}</h1><span class="mut sm">${esc(tagOf(g))} · ${mem.length} members</span></div></div>${action}</div>
+  <div class="tabs">${tabs.map(x=>`<button class="${tab===x[0]?'on':''}" data-a="gt" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="card">${panes[tab]}</div>`}}
+V.guildnew=function(){const e=S.editApp?S.guildApps.find(a=>a.id===S.editApp):null;const v=e||{};
+  return {t:'Create a guild',b:`<div class="mut sm"><a href="#/guilds">Guilds</a> › ${e?'Revise application':'Create a guild'}</div>
+  <h1 style="margin-top:.4rem">${e?'Revise your guild proposal':'Create a guild'}</h1><p class="mut">The Guild Master reviews every proposal. The guild is published only after approval.</p>
+  <form data-form="guildapp" class="card" novalidate style="max-width:760px">
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:0 1rem">
+  <div><label for="gn">Guild name</label><input id="gn" name="name" maxlength="40" value="${esc(v.name||'')}"><div class="err" data-e="name"></div></div>
+  <div><label for="gtg">Guild tag (2 to 5 letters or numbers)</label><input id="gtg" name="tag" maxlength="5" value="${esc(v.tag||'')}"><div class="err" data-e="tag"></div></div></div>
+  <label for="gem">Emblem or logo (optional, image under 150 KB)</label><input id="gem" name="emblem" type="file" accept="image/*"><div class="err" data-e="emblem"></div>
+  <p class="mut sm">${emblemData?'Emblem selected.':'No emblem selected. A default mark is used.'}</p>
+  <label for="gd">Guild description (at least 60 characters)</label><textarea id="gd" name="desc" maxlength="400">${esc(v.desc||'')}</textarea><div class="err" data-e="desc"></div>
+  <label for="gpt">Guild purpose category</label><select id="gpt" name="ptype"><option value="">Choose the closest category</option>${PURPOSES.map(x=>`<option ${v.ptype===x?'selected':''}>${esc(x)}</option>`).join('')}</select><div class="err" data-e="ptype"></div>
+  <label for="gpx">Explain the objectives (at least 80 characters)</label><textarea id="gpx" name="purpose">${esc(v.purpose||'')}</textarea><div class="err" data-e="purpose"></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:0 1rem">
+  <div><label for="gsp">Primary specialization</label><select id="gsp" name="spec"><option value="">Choose</option>${SPEC.map(s=>`<option ${v.spec===s?'selected':''}>${esc(s)}</option>`).join('')}</select><div class="err" data-e="spec"></div></div>
+  <div><label for="gcm">Intended community</label><input id="gcm" name="community" maxlength="120" value="${esc(v.community||'')}"><div class="err" data-e="community"></div></div></div>
+  <label>Secondary specializations (up to three)</label><div class="grid" style="grid-template-columns:1fr 1fr;gap:.2rem .8rem">${SPEC.map(s=>`<label style="margin:.2rem 0;color:var(--text);font-size:.86rem"><input type="checkbox" name="sec" value="${esc(s)}" ${(v.sec||[]).includes(s)?'checked':''}> ${esc(s)}</label>`).join('')}</div><div class="err" data-e="sec"></div>
+  <label for="gsz">Expected number of members</label><input id="gsz" name="size" type="number" min="2" max="200" value="${v.size||10}"><div class="err" data-e="size"></div>
+  <label for="grl">Guild rules and guidelines (at least 30 characters)</label><textarea id="grl" name="rules">${esc(v.rules||'')}</textarea><div class="err" data-e="rules"></div>
+  <label for="gai">Additional information (optional)</label><textarea id="gai" name="extra">${esc(v.extra||'')}</textarea>
+  <div class="row" style="justify-content:flex-end;margin-top:1.2rem"><button type="button" data-a="go" data-v="guilds">Cancel</button><button class="pri" type="submit">Submit guild proposal</button></div></form>`}};
+function appDetail(a){return `<div class="list sm"><div><span class="mut">Application ID</span> · ${a.id}</div><div><span class="mut">Applicant</span> · ${esc(nameOf(a.applicant))}</div><div><span class="mut">Submitted</span> · ${dt(a.submitted)}</div><div><span class="mut">Primary specialization</span> · ${esc(a.spec)}</div><div><span class="mut">Secondary</span> · ${a.sec.length?a.sec.map(x=>esc(x)).join(', '):'None'}</div><div><span class="mut">Intended community</span> · ${esc(a.community)}</div><div><span class="mut">Expected members</span> · ${a.size}</div></div>
+  <h3 style="margin-top:1rem;font-size:1rem">${esc(a.name)} [${esc(a.tag)}]</h3><p>${esc(a.desc)}</p><h3 style="font-size:1rem">Purpose · ${esc(a.ptype)}</h3><p>${esc(a.purpose)}</p><h3 style="font-size:1rem">Rules</h3><p style="white-space:pre-line">${esc(a.rules)}</p>${a.extra?`<h3 style="font-size:1rem">Additional information</h3><p>${esc(a.extra)}</p>`:''}
+  <h3 style="margin-top:1rem;font-size:1rem">History</h3><div class="list sm">${a.history.map(h=>`<div><strong>${esc(h.status)}</strong> · ${esc(h.by)} · ${dt(h.at)}${h.note?`<div class="mut">“${esc(h.note)}”</div>`:''}</div>`).join('')}</div>`}
+function appModal(id,review){const a=S.guildApps.find(x=>x.id===id);if(!a)return;let foot;
+  if(review&&a.status==='pending')foot=`<label for="arc">Comment (required for revisions and rejections)</label><textarea id="arc" placeholder="Write a clear comment"></textarea><div class="row" style="justify-content:flex-end;margin-top:1rem;flex-wrap:wrap"><button data-a="close">Close</button><button data-a="aact" data-v="revise|${id}">Request revision</button><button class="dng" data-a="aact" data-v="reject|${id}">Reject</button><button class="pri" data-a="aact" data-v="approve|${id}">Approve and publish</button></div>`;
+  else foot=`<div class="row" style="justify-content:flex-end;margin-top:1rem"><button data-a="close">Close</button></div>`;
+  modal(`<div class="row sb"><h2 style="margin:0">Guild application</h2>${appPill(a.status)}</div><div style="margin-top:.8rem">${appDetail(a)}</div>${foot}`)}
+function confirmText(x,a){if(x==='approve')return `Approve ${a.name} and publish it to the Guild Directory? ${nameOf(a.applicant)} becomes the Guild Leader.`;if(x==='revise')return 'Send a revision request to the applicant with your comment?';return 'Reject this application? Your comment will be sent to the applicant.'}
+function runApp(x,id,note){const a=S.guildApps.find(v=>v.id===id),u=cur(),applicant=byId(a.applicant);
+  const stamp=(status,n)=>a.history.unshift({at:Date.now(),by:u.name,status,note:n||''});
+  if(x==='approve'){a.status='approved';const gid='G-'+(2000+S.guilds.length+1);
+    S.guilds.push({id:gid,name:a.name,tag:a.tag,emblem:a.emblem||'◇',desc:a.desc,purpose:a.purpose,spec:a.spec,sec:a.sec,community:a.community,size:a.size,rules:a.rules,est:Date.now(),rep:0,leaderId:a.applicant,leader:applicant.name,requests:[],ach:[],appId:a.id});
+    applicant.guild=gid;stamp('Approved',`Guild ID ${gid} issued`);notify(a.applicant,'approval',`${a.name} was approved. You are now the Guild Leader.`);feedPush('Guilds',`${a.name} was approved`,`${applicant.name} is now the Guild Leader. Guild ID ${gid}.`);log(`${a.id} approved as ${gid}`);toast('Guild approved and published.')}
+  if(x==='revise'){a.status='revision';stamp('Revision requested',note);notify(a.applicant,'guild',`Revision requested for ${a.name}: ${note}`);log(`${a.id} revision requested`);toast('Revision requested.')}
+  if(x==='reject'){a.status='rejected';a.reason=note;stamp('Rejected',note);notify(a.applicant,'guild',`${a.name} was not approved: ${note}`);log(`${a.id} rejected`);toast('Application rejected.')}
+  close();save();render()}
+
+/* ---------- activity, announcements, reports, handbook ---------- */
+function actRender(){const c=S.f.fcat||'All';const l=S.feed.filter(x=>c==='All'||x.cat===c).sort((a,b)=>b.at-a.at);
+  $('#list').innerHTML=l.map(x=>{const o=S.fopen[x.id];return `<div class="lrow" style="display:block"><div class="row sb" style="align-items:flex-start"><div style="flex:1;min-width:0"><span class="tag">${x.cat}</span><div><strong>${esc(x.title)}</strong></div>${o?`<p class="sm" style="margin:.4rem 0 0">${esc(x.body)}</p>`:`<div class="mut sm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.body)}</div>`}<div class="mut sm">${dt(x.at)} · ${new Date(x.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</div></div><button class="gh" data-a="fopen" data-v="${x.id}">${o?'Collapse':'Details'}</button></div></div>`}).join('')||'<p class="mut">No activity in this category.</p>'}
+V.activity=function(){return {t:'Organization activity',b:`<h1>Organization activity</h1><p class="mut">Public events across guilds, missions, members and announcements.</p>
+  <div style="margin:1rem 0;max-width:260px"><select data-f="fcat" aria-label="Category">${['All','Guilds','Missions','Members','Announcements','Events'].map(c=>`<option ${(S.f.fcat||'All')===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="card" id="list" style="padding:.4rem 1.1rem"></div>`}};
+function annList(){const f=S.f,st=f.astat||'Published';return S.ann.filter(a=>st==='All'||a.status===st).filter(a=>!f.aq||a.title.toLowerCase().includes(f.aq.toLowerCase())).filter(a=>!f.acat||a.cat===f.acat).sort((x,y)=>y.at-x.at)}
+function annRender(){const u=cur(),canPub=['gm','manager'].includes(u.role);const l=annList();
+  $('#list').innerHTML=l.map(a=>{const unread=!a.readBy.includes(S.sess),o=S.aopen[a.id];return `<div class="lrow" style="display:block"><div class="row sb" style="align-items:flex-start"><div style="flex:1;min-width:0"><div class="row" style="gap:.4rem">${unread?'<span class="st info">New</span>':''}<span class="tag">${esc(a.cat)}</span>${a.priority==='High'?'<span class="tag">Important</span>':''}${a.status==='Archived'?'<span class="tag">Archived</span>':''}</div><strong>${esc(a.title)}</strong><div class="mut sm">${esc(a.author)} · ${dt(a.at)}</div>${o?`<p style="margin:.5rem 0 0">${esc(a.body)}</p>`:''}</div><div class="row"><button class="gh" data-a="aopen" data-v="${a.id}">${o?'Collapse':'Open'}</button>${unread?`<button class="gh" data-a="annread" data-v="${a.id}">Mark read</button>`:''}${canPub&&a.status==='Published'?`<button class="gh" data-a="annarch" data-v="${a.id}">Archive</button>`:''}</div></div></div>`}).join('')||'<p class="mut">No announcements match.</p>';
+  $('#acount').textContent=`${l.length} announcement(s)`}
+V.announce=function(){const u=cur(),canPub=['gm','manager'].includes(u.role),f=S.f;
+  return {t:'Official announcements',b:`<div class="row sb"><div><h1>Official announcements</h1><p class="mut">Organization-wide notices from authorized leadership.</p></div>${canPub?'<button class="pri" data-a="annnew">Publish announcement</button>':''}</div>
+  <div class="grid" style="grid-template-columns:2fr 1fr 1fr;margin:1rem 0;gap:.6rem"><input placeholder="Search titles" value="${esc(f.aq||'')}" data-f="aq" aria-label="Search announcements"><select data-f="acat" aria-label="Category"><option value="">All categories</option>${ANN_CATS.map(c=>`<option ${f.acat===c?'selected':''}>${c}</option>`).join('')}</select><select data-f="astat" aria-label="Status"><option value="Published" ${(f.astat||'Published')==='Published'?'selected':''}>Current</option><option value="Archived" ${f.astat==='Archived'?'selected':''}>Archived</option><option value="All" ${f.astat==='All'?'selected':''}>All history</option></select></div>
+  <p class="mut sm" id="acount"></p><div class="card" id="list" style="padding:.4rem 1.1rem"></div>`}};
+function annForm(){modal(`<h2>Publish announcement</h2><form data-form="announce" novalidate>
+  <label for="at2">Title</label><input id="at2" name="title" maxlength="90"><div class="err" data-e="title"></div>
+  <label for="ac2">Category</label><select id="ac2" name="cat"><option value="">Choose</option>${ANN_CATS.map(c=>`<option>${c}</option>`).join('')}</select><div class="err" data-e="cat"></div>
+  <label for="ab2">Description</label><textarea id="ab2" name="body"></textarea><div class="err" data-e="body"></div>
+  <label for="ap2">Priority</label><select id="ap2" name="priority"><option>Normal</option><option value="High">High (notifies all members)</option></select>
+  <div class="row" style="justify-content:flex-end;margin-top:1rem"><button type="button" data-a="close">Cancel</button><button class="pri" type="submit">Publish</button></div></form>`)}
+V.handbook=function(){const u=cur(),can=['gm','sysadmin'].includes(u.role),hb=S.hb;
+  return {t:'Organization handbook',b:`<div class="row sb"><div><h1>Organization handbook</h1><p class="mut sm">Last revised ${dt(hb.rev)}</p></div>${can?'<button data-a="hbedit">Edit handbook</button>':''}</div>
+  <div class="card" style="margin-top:1rem;padding:.4rem 1.1rem">${hb.sections.map(x=>`<details class="hbs"><summary>${esc(x.title)}</summary><p style="white-space:pre-line">${esc(x.body)}</p></details>`).join('')}</div>`}};
+function hbForm(){modal(`<h2>Edit handbook</h2><p class="mut sm">Changes are recorded with today's revision date.</p><form data-form="handbook" novalidate>
+  ${S.hb.sections.map(x=>`<label for="hb_${x.id}">${esc(x.title)}</label><textarea id="hb_${x.id}" name="s_${x.id}">${esc(x.body)}</textarea><div class="err" data-e="s_${x.id}"></div>`).join('')}
+  <div class="row" style="justify-content:flex-end;margin-top:1rem"><button type="button" data-a="close">Cancel</button><button class="pri" type="submit">Save handbook</button></div></form>`)}
+function repForm(){modal(`<h2>Submit a report</h2><p class="mut sm">Reports are confidential and reviewed by an authorized Manager.</p><form data-form="report" novalidate>
+  <label for="rc2">Category</label><select id="rc2" name="cat"><option value="">Choose</option>${REP_CATS.map(c=>`<option>${c}</option>`).join('')}</select><div class="err" data-e="cat"></div>
+  <label for="rs2">Subject</label><input id="rs2" name="subject" maxlength="80"><div class="err" data-e="subject"></div>
+  <label for="rd2">Description</label><textarea id="rd2" name="desc"></textarea><div class="err" data-e="desc"></div>
+  <label for="rr2">Related mission or guild (optional)</label><input id="rr2" name="ref" placeholder="for example CM-1050 or G-2001">
+  <label for="re2">Supporting evidence (optional)</label><textarea id="re2" name="evidence" placeholder="Describe or link supporting material"></textarea>
+  <div class="row" style="justify-content:flex-end;margin-top:1rem"><button type="button" data-a="close">Cancel</button><button class="pri" type="submit">Submit report</button></div></form>`)}
+function repGroup(t){return {submitted:['submitted'],review:['review','info'],escalated:['escalated'],closed:['resolved','closed']}[t]}
+V.reports=function(){const u=cur(),staff=['manager','gm'].includes(u.role);
+  if(!staff){const mine=S.reports.filter(r=>r.from===u.id);
+    return {t:'Reports',b:`<div class="row sb"><div><h1>Reports</h1><p class="mut">Reports are confidential. Only you and authorized reviewers can see the details.</p></div><button class="pri" data-a="repnew">Submit a report</button></div><div class="card" style="margin-top:1rem;padding:.4rem 1.1rem">${mine.map(r=>`<div class="lrow"><div><strong>${esc(r.subject)}</strong><div class="mut sm">${r.id} · ${esc(r.cat)} · ${dt(r.at)}</div></div><div class="row">${rpill(r.status)}<button data-a="repview" data-v="${r.id}">View</button></div></div>`).join('')||'<p class="mut">You have not submitted any reports.</p>'}</div>`}}
+  const t=S.rq2||'submitted';const tabs=[['submitted','Submitted'],['review','Under review'],['escalated','Escalated'],['closed','Resolved and closed']];
+  const l=S.reports.filter(r=>repGroup(t).includes(r.status));
+  return {t:'Reports',b:`<div class="row sb"><div><h1>Reports</h1><p class="mut">Confidential. Visible only to the reporter and authorized reviewers.</p></div><button data-a="repnew">Submit a report</button></div>
+  <div class="tabs">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-a="rq2" data-v="${x[0]}">${x[1]} (${S.reports.filter(r=>repGroup(x[0]).includes(r.status)).length})</button>`).join('')}</div>
+  <div class="card" style="padding:.4rem 1.1rem">${l.map(r=>`<div class="lrow"><div><strong>${esc(r.subject)}</strong><div class="mut sm">${r.id} · ${esc(r.cat)} · from ${esc(nameOf(r.from))} · ${dt(r.at)}</div></div><div class="row">${rpill(r.status)}<button data-a="repview" data-v="${r.id}">Review</button></div></div>`).join('')||'<p class="mut">Nothing in this queue.</p>'}</div>`}};
+function repModal(id){const r=S.reports.find(x=>x.id===id);if(!r)return;const u=cur(),staff=['manager','gm'].includes(u.role);
+  const by=h=>staff?h.by:(h.by==='Reporter'?'You':'Review team');
+  let foot=`<div class="row" style="justify-content:flex-end;margin-top:1rem"><button data-a="close">Close</button></div>`;
+  if(staff&&!['resolved','closed'].includes(r.status)){
+    const b=(x,l,c='')=>`<button class="${c}" data-a="ract" data-v="${x}|${r.id}">${l}</button>`;
+    foot=`<label for="rrc">Note for the record (required for information requests, escalations and resolutions)</label><textarea id="rrc" placeholder="Record findings or the reason for this step"></textarea>
+    <div class="row" style="justify-content:flex-end;margin-top:1rem;flex-wrap:wrap"><button data-a="close">Close</button>${r.status==='submitted'?b('start','Start review'):''}${['review','info'].includes(r.status)?b('info','Request information'):''}${u.role==='manager'&&['review','info'].includes(r.status)?b('escalate','Escalate to Guild Master','dng'):''}${(u.role==='manager'&&r.status!=='escalated')||u.role==='gm'?b('resolve','Resolve','pri'):''}${u.role==='gm'&&['escalated'].includes(r.status)?b('resolve','Resolve','pri'):''}${u.role==='gm'&&r.status==='resolved'?b('close','Close report','dng'):''}</div>`;}
+  modal(`<div class="row sb"><h2 style="margin:0">${esc(r.subject)}</h2>${rpill(r.status)}</div>
+  <p class="mut sm">${r.id} · ${esc(r.cat)}${r.ref?' · Related: '+esc(r.ref):''}${staff?' · Reporter: '+esc(nameOf(r.from)):''}</p>
+  <p style="white-space:pre-line;margin:.8rem 0">${esc(r.desc)}</p>${r.evidence?`<p class="sm"><span class="mut">Evidence:</span> ${esc(r.evidence)}</p>`:''}
+  <h3 style="font-size:1rem;margin-top:1rem">History</h3><div class="list sm">${r.history.map(h=>`<div><strong>${esc(h.status)}</strong> · ${esc(by(h))} · ${dt(h.at)}${h.note?`<div class="mut">“${esc(h.note)}”</div>`:''}</div>`).join('')}</div>${foot}`)}
+
+/* ---------- workspace, calendar, analytics, portfolio ---------- */
+const isLeader=u=>S.guilds.some(g=>g.leaderId===u.id||g.leader===u.name);
+const leaderGuilds=u=>S.guilds.filter(g=>g.leaderId===u.id||g.leader===u.name);
+const guildOptions=u=>['gm','manager'].includes(u.role)?S.guilds:leaderGuilds(u);
+const canEv=(u,e)=>['gm','manager'].includes(u.role)||(!!e.guild&&leaderGuilds(u).some(g=>g.id===e.guild));
+const canCreateEv=u=>['gm','manager'].includes(u.role)||isLeader(u);
+function upcomingItems(u){const w=wsOf(u).ws,items=[],today=ymdOff(0);
+  w.tasks.filter(t=>t.due&&t.status!=='done').forEach(t=>items.push({id:'T:'+t.id,title:t.title,date:t.due,kind:'Personal task'}));
+  w.savedEv.forEach(id=>{const e=S.events.find(x=>x.id===id);if(e&&e.status==='active'&&e.date>=today)items.push({id:'E:'+e.id,title:e.title,date:e.date,kind:'Organization event'})});
+  S.missions.filter(m=>m.taker===u.id&&['accepted','submitted'].includes(m.status)).forEach(m=>items.push({id:'M:'+m.id,title:m.title,date:ymdOf(m.deadline),kind:'Accepted mission'}));
+  return items.sort((a,b)=>a.date.localeCompare(b.date))}
+function calendarItems(){const items=S.events.filter(e=>e.status==='active').map(e=>({id:'E:'+e.id,title:e.title,date:e.date,kind:e.cat}));
+  S.missions.filter(m=>!['completed','rejected','gm_rejected'].includes(m.status)).forEach(m=>items.push({id:'M:'+m.id,title:m.title,date:ymdOf(m.deadline),kind:'Mission deadline'}));
+  return items.sort((a,b)=>a.date.localeCompare(b.date))}
+function remindEvents(){const u=sess();if(!u)return;const w=wsOf(u).ws,today=ymdOff(0),lim=ymdOff(2);let changed=false;
+  S.events.filter(e=>e.status==='active'&&w.savedEv.includes(e.id)&&e.date>=today&&e.date<=lim).forEach(e=>{const txt=`Reminder: ${e.title} is on ${e.date} at ${e.start}.`;if(!S.notes.some(n=>n.uid===u.id&&n.txt===txt)){notify(u.id,'announce',txt);changed=true}});
+  if(changed)save()}
+function upcomingBlock(){const ev=S.events.filter(e=>e.status==='active'&&e.date>=ymdOff(0)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).slice(0,4);
+  return `<div class="card" style="margin-top:1.4rem"><div class="row sb"><h3 style="margin:0">Upcoming events</h3><button class="gh" data-a="go" data-v="calendar">Open calendar</button></div><div class="list" style="margin-top:.6rem">${ev.map(e=>`<div class="row sb"><span><button class="gh" data-a="evopen" data-v="E:${e.id}" style="padding:0">${esc(e.title)}</button><br><span class="mut sm">${e.date} · ${e.start}</span></span><span class="tag">${esc(e.cat)}</span></div>`).join('')||'<p class="mut">No upcoming events.</p>'}</div></div>`}
+
+function askDelete(kind,id){const txt={task:'Delete this task? This cannot be undone.',note:'Delete this note? This cannot be undone.',entry:'Delete this project from your portfolio?',cancel:'Cancel this event? It will stop counting as upcoming and members will see it marked as cancelled.'}[kind]||'Confirm this action?';
+  modal(`<h2>Please confirm</h2><p>${esc(txt)}</p><div class="row" style="justify-content:flex-end;margin-top:1rem"><button data-a="close">Keep it</button><button class="dng" data-a="xok" data-v="${kind}|${id}">Confirm</button></div>`)}
+
+/* workspace */
+function wsTasks(u){const w=u.ws,today=ymdOff(0);const items=[...w.tasks].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  const rows=items.map(t=>{const over=t.due&&t.due<today&&t.status!=='done';const nx=t.status==='not'?['progress','Start']:t.status==='progress'?['done','Mark complete']:['not','Reopen'];
+    return `<div class="card" style="margin-bottom:.7rem"><div class="row sb"><div style="flex:1;min-width:200px"><strong>${esc(t.title)}</strong>${t.desc?`<div class="mut sm">${esc(t.desc)}</div>`:''}<div class="row" style="margin-top:.4rem;gap:.4rem"><span class="tag">${t.pri} priority</span>${t.due?`<span class="tag">Due ${t.due}</span>`:''}${over?'<span class="st bad">Overdue</span>':''}<span class="st ${TSTAT[t.status][1]}">${TSTAT[t.status][0]}</span></div></div><div class="row"><button data-a="tstat" data-v="${t.id}|${nx[0]}">${nx[1]}</button><button class="gh" data-a="tedit" data-v="${t.id}">Edit</button><button class="gh dng" data-a="ask" data-v="task|${t.id}">Delete</button></div></div></div>`}).join('');
+  const evs=S.events.filter(e=>w.savedEv.includes(e.id));const acc=S.missions.filter(m=>m.taker===u.id);
+  return `<div class="row sb" style="margin-bottom:.8rem"><h3 style="margin:0">Personal tasks</h3><button class="pri" data-a="tnew">New task</button></div>${rows||'<div class="card"><p class="mut">No personal tasks yet. Create one to start tracking your work.</p></div>'}
+  <h3 style="margin-top:1.4rem">Organization events you saved</h3><div class="card list">${evs.map(e=>`<div class="row sb"><span><span class="tag">Organization event</span> <button class="gh" data-a="evopen" data-v="E:${e.id}" style="padding:0">${esc(e.title)}</button> <span class="mut sm">${e.date} ${e.start}${e.status==='cancelled'?' · Cancelled':''}</span></span><button class="gh" data-a="evsave" data-v="${e.id}">Remove</button></div>`).join('')||'<p class="mut sm">No saved events. Save events from the Calendar.</p>'}</div>
+  <h3 style="margin-top:1.4rem">Accepted missions</h3><div class="card list">${acc.map(m=>`<div class="row sb"><span><span class="tag">Accepted mission</span> <button class="gh" data-a="go" data-v="mission/${m.id}" style="padding:0">${esc(m.title)}</button> <span class="mut sm">Due ${ymdOf(m.deadline)}</span></span>${pill(m.status)}</div>`).join('')||'<p class="mut sm">You have not accepted any missions.</p>'}</div>`}
+function wsProgress(u){const w=u.ws,total=w.tasks.length,done=w.tasks.filter(t=>t.status==='done').length,pct=total?Math.round(done/total*100):0;
+  const up=upcomingItems(u).slice(0,6);
+  const recent=[...w.tasks.map(t=>({at:t.created,txt:`Task created: ${t.title}`})),...w.notes.map(n=>({at:n.at,txt:`Note written: ${n.title}`}))].sort((a,b)=>b.at-a.at).slice(0,5);
+  return `<div class="card"><div class="row sb"><strong>Overall task completion</strong><span class="mut sm">${done} of ${total} completed</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="mut sm">${pct}% complete · ${total-done} pending</div></div>
+  <div class="two" style="margin-top:1rem"><div class="card"><h3 style="font-size:1rem">Upcoming deadlines</h3><div class="list sm">${up.map(x=>`<div class="row sb"><span>${esc(x.title)}<br><span class="mut">${x.kind}</span></span><span>${x.date}</span></div>`).join('')||'<p class="mut">No upcoming deadlines.</p>'}</div></div>
+  <div class="card"><h3 style="font-size:1rem">Recent personal activity</h3><div class="list sm">${recent.map(r=>`<div>${esc(r.txt)}<div class="mut">${dt(r.at)}</div></div>`).join('')||'<p class="mut">Nothing yet.</p>'}</div></div></div>`}
+function wsSaved(u){const sv=S.missions.filter(m=>u.ws.saved.includes(m.id));
+  return `<h3 style="margin:0 0 .3rem">Saved missions</h3><p class="mut sm" style="margin-bottom:.8rem">Bookmarks only. Saving a mission does not accept it.</p><div class="card list">${sv.map(m=>`<div class="row sb"><span><span class="tag">Saved, not accepted</span> <button class="gh" data-a="go" data-v="mission/${m.id}" style="padding:0">${esc(m.title)}</button> <span class="mut sm">${m.id}</span></span><div class="row">${pill(m.status)}<button class="gh" data-a="msave" data-v="${m.id}">Remove bookmark</button></div></div>`).join('')||'<p class="mut">No saved missions. Save missions from the Mission board.</p>'}</div>`}
+function wsNotes(u){const tags=[...new Set(u.ws.notes.map(n=>n.tag).filter(Boolean))];const f=S.f.ntag||'';const l=u.ws.notes.filter(n=>!f||n.tag===f).sort((a,b)=>b.at-a.at);
+  return `<div class="row sb" style="margin-bottom:.8rem"><select data-f="ntag" aria-label="Filter by tag" style="width:auto"><option value="">All tags</option>${tags.map(t=>`<option ${f===t?'selected':''}>${esc(t)}</option>`).join('')}</select><button class="pri" data-a="ntnew">New note</button></div>
+  ${l.map(n=>`<div class="card" style="margin-bottom:.7rem"><div class="row sb"><strong>${esc(n.title)}</strong><span class="row">${n.tag?`<span class="tag">${esc(n.tag)}</span>`:''}<button class="gh" data-a="ntedit" data-v="${n.id}">Edit</button><button class="gh dng" data-a="ask" data-v="note|${n.id}">Delete</button></span></div><p class="sm" style="white-space:pre-line;margin:.5rem 0 0">${esc(n.body)}</p><div class="mut sm">${dt(n.at)}</div></div>`).join('')||'<div class="card"><p class="mut">No notes yet. Notes are private to you.</p></div>'}`}
+V.workspace=function(){const u=wsOf(cur()),w=u.ws,t=S.wt||'tasks',today=ymdOff(0),week=ymdOff(7);
+  const pending=w.tasks.filter(x=>x.status!=='done').length,done=w.tasks.filter(x=>x.status==='done').length;
+  const dueToday=w.tasks.filter(x=>x.due===today&&x.status!=='done').length;
+  const soon=upcomingItems(u).filter(x=>x.date<=week).length;
+  const tabs=[['tasks','Tasks'],['progress','Progress'],['saved','Saved missions'],['notes','Notes']];
+  return {t:'Personal workspace',b:`<h1>Personal workspace</h1><p class="mut">Private to you. Other members cannot see this area.</p>
+  <div class="grid stat" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:1rem 0">${[['Tasks due today',dueToday],['Pending tasks',pending],['Completed tasks',done],['Deadlines in 7 days',soon]].map(x=>`<div class="card"><div class="mut sm">${x[0]}</div><div class="n">${x[1]}</div></div>`).join('')}</div>
+  <div class="tabs">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-a="wtab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
+  ${t==='tasks'?wsTasks(u):t==='progress'?wsProgress(u):t==='saved'?wsSaved(u):wsNotes(u)}`}};
+function taskForm(id){const t=id?wsOf(cur()).ws.tasks.find(x=>x.id===id):null;const v=t||{title:'',desc:'',pri:'Normal',due:'',status:'not'};
+  modal(`<h2>${t?'Edit task':'New task'}</h2><form data-form="task" data-v="${t?t.id:''}" novalidate>
+  <label for="tt">Title</label><input id="tt" name="title" maxlength="80" value="${esc(v.title)}"><div class="err" data-e="title"></div>
+  <label for="td">Description</label><textarea id="td" name="desc">${esc(v.desc)}</textarea>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:0 .8rem"><div><label for="tp">Priority</label><select id="tp" name="pri">${['Low','Normal','High'].map(x=>`<option ${v.pri===x?'selected':''}>${x}</option>`).join('')}</select></div>
+  <div><label for="tdu">Deadline</label><input id="tdu" name="due" type="date" value="${v.due}"><div class="err" data-e="due"></div></div>
+  <div><label for="ts">Status</label><select id="ts" name="status">${Object.entries(TSTAT).map(x=>`<option value="${x[0]}" ${v.status===x[0]?'selected':''}>${x[1][0]}</option>`).join('')}</select></div></div>
+  <div class="row" style="justify-content:flex-end;margin-top:1rem"><button type="button" data-a="close">Cancel</button><button class="pri" type="submit">Save task</button></div></form>`)}
+function noteForm(id){const n=id?wsOf(cur()).ws.notes.find(x=>x.id===id):null;const v=n||{title:'',tag:'',body:''};
+  modal(`<h2>${n?'Edit note':'New note'}</h2><form data-form="note" data-v="${n?n.id:''}" novalidate>
+  <label for="nt">Title</label><input id="nt" name="title" maxlength="80" value="${esc(v.title)}"><div class="err" data-e="title"></div>
+  <label for="ng">Tag (optional)</label><input id="ng" name="tag" maxlength="20" value="${esc(v.tag)}">
+  <label for="nb">Note</label><textarea id="nb" name="body">${esc(v.body)}</textarea><div class="err" data-e="body"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:1rem"><button type="button" data-a="close">Cancel</button><button class="pri" type="submit">Save note</button></div></form>`)}
+
+/* calendar */
+function itemRow(x){return `<div class="row sb"><span><button class="gh" data-a="evopen" data-v="${x.id}" style="padding:0">${esc(x.title)}</button><br><span class="mut sm">${x.date} · ${esc(x.kind)}</span></span></div>`}
+function calMonth(){const base=new Date();base.setDate(1);base.setMonth(base.getMonth()+(S.cm||0));const y=base.getFullYear(),mo=base.getMonth();
+  const first=(new Date(y,mo,1).getDay()+6)%7,dim=new Date(y,mo+1,0).getDate(),items=calendarItems(),today=ymdOff(0);
+  let cells='';for(let i=0;i<first;i++)cells+='<div class="cell out"></div>';
+  for(let d=1;d<=dim;d++){const key=y+'-'+String(mo+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');const day=items.filter(x=>x.date===key);
+    cells+=`<div class="cell ${key===today?'today':''}"><button class="gh" data-a="cday" data-v="${key}" style="padding:0;font-size:.8rem">${d}</button>${day.slice(0,2).map(x=>`<button class="chip" data-a="evopen" data-v="${x.id}">${esc(x.title)}</button>`).join('')}${day.length>2?`<div class="mut" style="font-size:.7rem">+${day.length-2} more</div>`:''}</div>`}
+  const sel=S.cday||today;
+  return `<div class="row sb" style="margin-bottom:.6rem"><button data-a="cnav" data-v="-1">Previous</button><strong>${base.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</strong><button data-a="cnav" data-v="1">Next</button></div>
+  <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="cell hd">${x}</div>`).join('')}${cells}</div>
+  <h3 style="margin-top:1.2rem;font-size:1.05rem">${sel}</h3><div class="card list">${items.filter(x=>x.date===sel).map(itemRow).join('')||'<p class="mut">Nothing scheduled for this day.</p>'}</div>`}
+function calWeek(){const now=new Date(),dow=(now.getDay()+6)%7,start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow+7*(S.cw||0)).getTime();
+  const items=calendarItems();let rows='';
+  for(let i=0;i<7;i++){const key=ymdOf(start+i*DAY);rows+=`<div class="card" style="margin-bottom:.6rem"><div class="row sb"><strong>${new Date(start+i*DAY).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}</strong>${key===ymdOff(0)?'<span class="tag g">Today</span>':''}</div><div class="list" style="margin-top:.4rem">${items.filter(x=>x.date===key).map(itemRow).join('')||'<p class="mut sm">Nothing scheduled.</p>'}</div></div>`}
+  return `<div class="row sb" style="margin-bottom:.6rem"><button data-a="cnav" data-v="-1">Previous week</button><strong>Week of ${ymdOf(start)}</strong><button data-a="cnav" data-v="1">Next week</button></div>${rows}`}
+function calUpcoming(){const today=ymdOff(0);const items=calendarItems().filter(x=>x.date>=today).slice(0,30);
+  return `<div class="card list">${items.map(itemRow).join('')||'<p class="mut">No upcoming events or deadlines.</p>'}</div>`}
+V.calendar=function(){const u=cur(),t=S.ct||'month';const tabs=[['month','Month'],['week','Week'],['upcoming','Upcoming']];
+  return {t:'Organization calendar',b:`<div class="row sb"><div><h1>Organization calendar</h1><p class="mut">Events, meetings and mission deadlines across the organization.</p></div>${canCreateEv(u)?'<button class="pri" data-a="evnew">New event</button>':''}</div>
+  <div class="tabs">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-a="ctab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
+  ${t==='month'?calMonth():t==='week'?calWeek():calUpcoming()}`}};
+function eventModal(id){const e=S.events.find(x=>x.id===id);if(!e)return;const u=cur(),saved=wsOf(u).ws.savedEv.includes(id),can=canEv(u,e);
+  modal(`<div class="row sb"><h2 style="margin:0">${esc(e.title)}</h2>${e.status==='cancelled'?'<span class="st bad">Cancelled</span>':'<span class="st info">Scheduled</span>'}</div>
+  <div class="list sm" style="margin-top:.8rem"><div><span class="mut">Date and time</span> · ${e.date}, ${e.start} to ${e.end}</div><div><span class="mut">Category</span> · ${esc(e.cat)}</div><div><span class="mut">Organizer</span> · ${esc(nameOf(e.org))}</div>${e.guild?`<div><span class="mut">Guild</span> · ${esc(gById(e.guild)?.name||'—')}</div>`:''}${e.mission?`<div><span class="mut">Related mission</span> · ${esc(e.mission)}</div>`:''}<div><span class="mut">Location</span> · ${esc(e.loc||'Not specified')}</div></div>
+  <p style="margin-top:.8rem;white-space:pre-line">${esc(e.desc)}</p>
+  <div class="row" style="justify-content:flex-end;margin-top:1.2rem;flex-wrap:wrap"><button data-a="close">Close</button>${e.status==='active'?`<button data-a="evsave" data-v="${e.id}">${saved?'Remove from workspace':'Save to workspace'}</button>`:''}${can&&e.status==='active'?`<button data-a="evedit" data-v="${e.id}">Edit</button><button class="dng" data-a="ask" data-v="cancel|${e.id}">Cancel event</button>`:''}</div>`)}
+function eventForm(id){const e=id?S.events.find(x=>x.id===id):null;const u=cur(),gl=guildOptions(u);
+  const v=e||{title:'',desc:'',date:ymdOff(0),start:'18:00',end:'19:00',cat:EVT_CATS[0],guild:'',mission:'',loc:''};
+  modal(`<h2>${e?'Edit event':'New event'}</h2><form data-form="event" data-v="${e?e.id:''}" novalidate>
+  <label for="evt">Event title</label><input id="evt" name="title" maxlength="80" value="${esc(v.title)}"><div class="err" data-e="title"></div>
+  <label for="evd">Description</label><textarea id="evd" name="desc">${esc(v.desc)}</textarea>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:0 .8rem"><div><label for="evdt">Date</label><input id="evdt" name="date" type="date" value="${v.date}"><div class="err" data-e="date"></div></div>
+  <div><label for="evc">Category</label><select id="evc" name="cat">${EVT_CATS.map(c=>`<option ${v.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select><div class="err" data-e="cat"></div></div>
+  <div><label for="evs">Start</label><input id="evs" name="start" type="time" value="${v.start}"></div><div><label for="eve">End</label><input id="eve" name="end" type="time" value="${v.end}"><div class="err" data-e="end"></div></div></div>
+  <label for="evg">Related guild (optional)</label><select id="evg" name="guild"><option value="">None</option>${gl.map(g=>`<option value="${g.id}" ${v.guild===g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select><div class="err" data-e="guild"></div>
+  <label for="evm">Related mission (optional)</label><select id="evm" name="mission"><option value="">None</option>${S.missions.map(m=>`<option value="${m.id}" ${v.mission===m.id?'selected':''}>${esc(m.id)} · ${esc(m.title)}</option>`).join('')}</select>
+  <label for="evl">Location or online meeting information (optional)</label><input id="evl" name="loc" maxlength="120" value="${esc(v.loc)}">
+  <div class="row" style="justify-content:flex-end;margin-top:1rem"><button type="button" data-a="close">Cancel</button><button class="pri" type="submit">${e?'Save changes':'Create event'}</button></div></form>`)}
+
+/* analytics (managers and the Guild Master) */
+V.analytics=function(){const u=cur();if(!['manager','gm'].includes(u.role))return {t:'Analytics',b:'<p class="mut">Organization analytics are available to Managers and the Guild Master.</p>'};
+  const f=S.f,days=parseInt(f.adays||'30',10),since=days?Date.now()-days*DAY:0,win=ts=>ts>=since;
+  const ms=S.missions.filter(m=>win(m.created));
+  const done=ms.filter(m=>m.status==='completed').length,pending=ms.filter(m=>['pending','revision','forwarded','gm_revision'].includes(m.status)).length;
+  const rejected=ms.filter(m=>['rejected','gm_rejected'].includes(m.status)).length,published=ms.filter(m=>['published','accepted','submitted','completed'].includes(m.status)).length;
+  const rate=published?Math.round(done/published*100):0;
+  const users=S.users.filter(x=>x.role!=='sysadmin');
+  const actBy=new Set(S.act.filter(a=>win(a.at)).map(a=>a.by));
+  const active=users.filter(x=>actBy.has(x.name)||ms.some(m=>m.owner===x.id||m.taker===x.id)).length;
+  const evs=S.events.filter(e=>e.status==='active'&&(!days||ymdTs(e.date)>=since));
+  const cancelled=S.events.filter(e=>e.status==='cancelled').length;
+  const cards=[['Registered mercenaries',users.length],['Active mercenaries',active],['Guilds',S.guilds.length],['Published missions',published],['Completed missions',done],['Pending missions',pending],['Organization events',evs.length]];
+  const n=days?Math.min(Math.ceil(days/7),13):8;const buckets=[];
+  for(let i=n-1;i>=0;i--){const to=Date.now()-i*7*DAY,from=to-7*DAY;buckets.push({label:ymdOf(to).slice(5),count:S.missions.filter(m=>m.created>=from&&m.created<to).length})}
+  const bmax=Math.max(1,...buckets.map(b=>b.count));
+  const statuses=Object.keys(LBL).map(k=>({label:LBL[k],count:ms.filter(m=>m.status===k).length})).filter(x=>x.count);
+  const smax=Math.max(1,...statuses.map(x=>x.count));
+  const gsel=S.guilds.find(g=>g.id===f.ag)||S.guilds[0];
+  const grows=S.guilds.map(g=>{const ids=gMembersU(g).map(x=>x.id);const comp=ms.filter(m=>m.status==='completed'&&ids.includes(m.taker)).length;const ev=evs.filter(e=>e.guild===g.id).length;const score=comp*2+ev+ids.length;return {g,members:ids.length,comp,ev,level:score>=10?'High':score>=4?'Moderate':'Low'}});
+  const accepted=users.filter(x=>ms.some(m=>m.taker===x.id)).length,inGuild=users.filter(x=>x.guild).length;
+  const verified=users.flatMap(x=>(x.pf?.ach||[]).filter(a=>a.kind==='verified').map(a=>({...a,who:x.name}))).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,5);
+  const filt=`<select data-f="adays" aria-label="Date range" style="width:auto">${[['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days'],['0','All time']].map(x=>`<option value="${x[0]}" ${String(days)===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>`;
+  const gd=gsel?grows.find(x=>x.g.id===gsel.id):null;
+  return {t:'Organization analytics',b:`<div class="row sb"><div><h1>Organization analytics</h1><p class="mut">Calculated from current records. Demonstration data only.</p></div>${filt}</div>
+  <div class="grid stat" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:1rem 0">${cards.map(c=>`<div class="card"><div class="mut sm">${c[0]}</div><div class="n">${c[1]}</div></div>`).join('')}</div>
+  <div class="two"><div class="card"><h3 style="font-size:1rem">Missions created per week</h3><div class="bars" style="margin-top:.6rem">${buckets.map(b=>`<div><span class="mut" style="font-size:.7rem">${b.count}</span><i style="height:${Math.round(b.count/bmax*100)}%"></i><span class="mut" style="font-size:.7rem">${b.label}</span></div>`).join('')}</div></div>
+  <div class="card"><h3 style="font-size:1rem">Mission status</h3><div class="list sm" style="margin-top:.4rem">${statuses.map(x=>`<div><div class="row sb"><span>${esc(x.label)}</span><span>${x.count}</span></div><div class="hbar" style="margin-top:.25rem"><i style="width:${Math.round(x.count/smax*100)}%"></i></div></div>`).join('')||'<p class="mut">No missions in this range.</p>'}</div>
+  <div class="sm" style="margin-top:.8rem"><span class="mut">Completion rate</span> · ${rate}% (completed ÷ published) · Rejected in range: ${rejected} · Cancelled events: ${cancelled}</div></div></div>
+  <h2 style="margin-top:1.6rem">Guild performance</h2><div class="card" style="overflow:auto"><table><tr><th>Guild</th><th>Members</th><th>Completed missions</th><th>Events</th><th>Reputation</th><th>Activity</th></tr>
+  ${grows.map(x=>`<tr><td>${esc(x.g.name)}</td><td>${x.members}</td><td>${x.comp}</td><td>${x.ev}</td><td>${x.g.rep}</td><td>${x.level}</td></tr>`).join('')}</table></div>
+  ${gsel?`<div class="card" style="margin-top:.8rem"><div class="row sb"><strong>${esc(gsel.name)}</strong><select data-f="ag" aria-label="Select guild" style="width:auto">${S.guilds.map(g=>`<option value="${g.id}" ${g.id===gsel.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select></div>
+  <div class="list sm" style="margin-top:.6rem"><div><span class="mut">Members</span> · ${gMembersU(gsel).map(x=>esc(x.name)).join(', ')||'None'}</div><div><span class="mut">Completed missions in range</span> · ${gd?gd.comp:0}</div><div><span class="mut">Events in range</span> · ${gd?gd.ev:0}</div><div><span class="mut">Reputation</span> · ${gsel.rep}</div></div></div>`:''}
+  <h2 style="margin-top:1.6rem">Member participation</h2><div class="two"><div class="card list sm"><div><span class="mut">Members who accepted missions</span> · ${accepted}</div><div><span class="mut">Members in a guild</span> · ${inGuild}</div></div>
+  <div class="card"><h3 style="font-size:1rem">Recent verified recognition</h3><div class="list sm">${verified.map(a=>`<div>${esc(a.who)} · ${esc(a.title)}<div class="mut">Verified by ${esc(a.by)}</div></div>`).join('')||'<p class="mut">No verified achievements yet.</p>'}</div></div></div>`}};
+
+/* portfolio */
+const canViewPf=(o,v)=>o.id===v.id||wsOf(o).pf.vis!=='private';
+function pfPage(owner,own){const pf=owner.pf,t=S.pft||'overview',staff=['manager','gm'].includes(cur().role);
+  const tabs=[['overview','Overview'],['projects','Projects'],['achievements','Achievements']];
+  const panes={
+    overview:`<div class="list sm"><div><span class="mut">Primary field</span> · ${esc(owner.spec||'—')}</div><div><span class="mut">Secondary</span> · ${(owner.sec||[]).map(x=>esc(x)).join(', ')||'None'}</div>${own?`<div><span class="mut">Visibility</span> · ${VIS[pf.vis]}</div>`:''}</div>
+    <h3 style="font-size:1rem;margin-top:1rem">Introduction</h3><p>${esc(pf.intro||'No introduction yet.')}</p><h3 style="font-size:1rem">Skills</h3><div>${pf.skills.map(x=>`<span class="tag">${esc(x)}</span>`).join('')||'<span class="mut sm">No skills listed.</span>'}</div>
+    ${own?`<div style="margin-top:1rem"><button data-a="pfintro">Edit introduction, skills and visibility</button></div>`:''}`,
+    projects:`${own?'<div style="margin-bottom:.8rem"><button class="pri" data-a="pfentnew">Add project</button></div>':''}<div class="list">${pf.entries.map(e=>`<div><div class="row sb"><div><strong>${esc(e.title)}</strong> <span class="mut sm">${esc(e.cat)} · ${e.date} · ${esc(e.status)}</span></div><div class="row"><button class="gh" data-a="pfo" data-v="${e.id}">${S.pfo[e.id]?'Collapse':'Details'}</button>${own?`<button class="gh dng" data-a="ask" data-v="entry|${e.id}">Delete</button>`:''}</div></div>${S.pfo[e.id]?`<div class="sm" style="margin:.5rem 0 .3rem">${esc(e.desc)}</div><div class="mut sm">Role: ${esc(e.role||'—')}${e.link?` · <a href="${esc(e.link)}" target="_blank" rel="noopener">External project link</a>`:''}</div><div style="margin-top:.4rem">${e.skills.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:''}</div>`).join('')||'<p class="mut">No projects yet.</p>'}</div>`,
+    achievements:`${own?'<div style="margin-bottom:.8rem"><button data-a="pfachnew">Add self-reported achievement</button></div>':''}<h3 style="font-size:1rem">Organization-verified</h3><div class="list sm">${pf.ach.filter(a=>a.kind==='verified').map(a=>`<div><span class="st ok">Verified</span> ${esc(a.title)} <span class="mut">· by ${esc(a.by)}</span></div>`).join('')||'<p class="mut">None yet.</p>'}</div>
+    <h3 style="font-size:1rem;margin-top:1rem">Self-reported</h3><div class="list sm">${pf.ach.filter(a=>a.kind==='self').map(a=>`<div class="row sb"><span>${esc(a.title)}</span>${staff&&!own?`<button class="gh" data-a="pverify" data-v="${owner.id}|${a.id}">Verify</button>`:'<span class="st">Self-reported</span>'}</div>`).join('')||'<p class="mut">None yet.</p>'}</div>`};
+  return `<div class="tabs">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-a="pft" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="card">${panes[t]}</div>`}
+V.portfolio=function(){const u=wsOf(cur());return {t:'My portfolio',b:`<div class="row sb"><div><h1>My portfolio</h1><p class="mut">Show your expertise and work to Guild Leaders and Managers. Visibility is set under Overview.</p></div><button data-a="go" data-v="portfolio/${u.id}">Preview as others see it</button></div>${pfPage(u,true)}`}};
+function portfolioView(id){const o=byId(id);if(!o||o.role==='sysadmin')return {t:'Portfolio',b:'<p class="mut">Portfolio not found. <a href="#/directory">Back to the directory</a></p>'};
+  wsOf(o);if(!canViewPf(o,cur()))return {t:'Portfolio',b:'<p class="mut">This portfolio is private.</p>'};
+  return {t:`${o.name}'s portfolio`,b:`<div class="mut sm"><a href="#/directory">Directory</a> › ${esc(o.name)}</div><h1 style="margin:.5rem 0">${esc(o.name)}</h1><p class="mut sm">${o.id} · ${rbadge(o)} · ${VIS[o.pf.vis]||''}</p>${pfPage(o,o.id===cur().id)}`}}
+function pfIntroForm(){const u=wsOf(cur());modal(`<h2>Introduction, skills and visibility</h2><form data-form="pfintro" novalidate>
+  <label for="pi1">Professional introduction (up to 280 characters)</label><textarea id="pi1" name="intro" maxlength="280">${esc(u.pf.intro)}</textarea><div class="err" data-e="intro"></div>
+  <label for="pi2">Skills (comma separated)</label><input id="pi2" name="skills" value="${esc(u.pf.skills.join(', '))}">
+  <label for="pi3">Visibility</label><select id="pi3" name="vis">${Object.entries(VIS).map(x=>`<option value="${x[0]}" ${u.pf.vis===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><div class="err" data-e="vis"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:1rem"><button type="button" data-a="close">Cancel</button><button class="pri" type="submit">Save</button></div></form>`)}
+function pfEntryForm(){modal(`<h2>Add project</h2><form data-form="pfentry" novalidate>
+  <label for="pe1">Project title</label><input id="pe1" name="title" maxlength="90"><div class="err" data-e="title"></div>
+  <label for="pe2">Description</label><textarea id="pe2" name="desc"></textarea><div class="err" data-e="desc"></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:0 .8rem"><div><label for="pe3">Category</label><select id="pe3" name="cat"><option value="">Choose</option>${PFCATS.map(c=>`<option>${c}</option>`).join('')}</select><div class="err" data-e="cat"></div></div>
+  <div><label for="pe4">Status</label><select id="pe4" name="status">${PFSTAT.map(c=>`<option>${c}</option>`).join('')}</select><div class="err" data-e="status"></div></div>
+  <div><label for="pe5">Your role</label><input id="pe5" name="role" maxlength="60"></div><div><label for="pe6">Completion date</label><input id="pe6" name="date" type="date"><div class="err" data-e="date"></div></div></div>
+  <label for="pe7">Skills used (comma separated)</label><input id="pe7" name="skills">
+  <label for="pe8">External project link (optional)</label><input id="pe8" name="link" placeholder="https://"><div class="err" data-e="link"></div>
+  <p class="mut sm">Text entries and links only. File uploads are not available in this demonstration.</p>
+  <div class="row" style="justify-content:flex-end;margin-top:1rem"><button type="button" data-a="close">Cancel</button><button class="pri" type="submit">Add project</button></div></form>`)}
+function pfAchForm(){modal(`<h2>Add self-reported achievement</h2><p class="mut sm">Self-reported achievements are not verified until an authorized leader verifies them.</p><form data-form="pfach" novalidate>
+  <label for="pa1">Achievement</label><input id="pa1" name="title" maxlength="100"><div class="err" data-e="title"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:1rem"><button type="button" data-a="close">Cancel</button><button class="pri" type="submit">Add</button></div></form>`)}
+
+/* profile rows and shared helpers used by earlier sections */
+/* ---------- rank and difficulty badges ---------- */
+const rbadge=u=>{const r=rinfo(u),idx=rkIdx(u);return `<span class="rbadge${idx>=6?' hi':''}${r.letter==='SSS'?' obs':''}" style="--c:${r.color}"><b>${r.letter}</b> ${esc(r.name)}</span>`};
+const dbadge=i=>`<span class="dbadge${i>=6?' hi':''}${i===8?' solid':''}" style="--c:${DIFF_COL[i]}" title="${esc(DIFF_DESC[i])}">${DIFF[i]}</span>`;
+const rnameColor=u=>{const r=rinfo(u);return r.letter==='SSS'?'#e9e4da':r.color};
+/* ---------- mission detail ---------- */
+function prog(m){const s=STAGE[m.status]??0;return `<div class="steps">${STAGES.map((x,i)=>`<div class="${i<s?'d':i===s?'c':''}">${x}</div>`).join('')}</div>`}
+function missionPage(id){const m=S.missions.find(x=>x.id===id);if(!m)return {t:'Mission',b:'<p class="mut">Mission not found.</p>'};
+  const u=cur();const acts=[];wsOf(u);acts.push(`<button data-a="msave" data-v="${m.id}">${u.ws.saved.includes(m.id)?'Remove bookmark':'Save to workspace'}</button>`);
+  const isRev=['manager','gm'].includes(u.role);
+  if(m.owner===u.id&&['revision','gm_revision'].includes(m.status))acts.push(`<button class="pri" data-a="resub" data-v="${m.id}">Resubmit with changes</button>`);
+  if(u.role==='manager'&&m.status==='pending'){acts.push(`<button data-a="mact" data-x="mreq" data-v="${m.id}">Request revision</button>`,`<button class="dng" data-a="mact" data-x="mrej" data-v="${m.id}">Reject proposal</button>`,`<button class="pri" data-a="mact" data-x="mfwd" data-v="${m.id}">Approve and forward to Guild Master</button>`)}
+  if(u.role==='gm'&&m.status==='forwarded'){acts.push(`<button class="pri" data-a="mact" data-x="gpub" data-v="${m.id}">Approve and publish</button>`,`<button data-a="mact" data-x="greq" data-v="${m.id}">Request revision</button>`,`<button class="dng" data-a="mact" data-x="grej" data-v="${m.id}">Reject</button>`)}
+  if(m.status==='published'&&!m.taker&&m.owner!==u.id&&u.role!=='sysadmin'){const ok=rkIdx(u)>=m.diff&&activeFor(u.id)<3;acts.push(`<button class="pri" data-a="mact" data-x="accept" data-v="${m.id}" ${ok?'':'disabled'}>Accept mission</button>`);if(!ok)acts.push(`<span class="sm mut">${rkIdx(u)<m.diff?'Requires '+RANKS[m.diff]+' rank or higher.':'You already hold three active missions.'}</span>`)}
+  if(m.taker===u.id&&m.status==='accepted')acts.push(`<button class="pri" data-a="submitw" data-v="${m.id}">Submit work</button>`);
+  if(['manager','gm'].includes(u.role)&&m.status==='submitted')acts.push(`<button class="pri" data-a="mact" data-x="complete" data-v="${m.id}">Mark completed and award EXP</button>`);
+  const needsNote=acts.length>0&&(u.role==='manager'||u.role==='gm');
+  return {t:m.id,b:`<p><a href="#/board">← Back</a></p><div class="row sb"><div><div class="mut sm">${m.id} · submitted by ${esc(nameOf(m.owner))}</div><h1>${esc(m.title)}</h1></div>${pill(m.status)}</div>
+  ${prog(m)}
+  <div class="two" style="margin-top:1rem"><div class="card"><h3>Mission brief</h3><p>${esc(m.desc)}</p>
+  <div class="list sm" style="margin-top:.6rem"><div><span class="mut">Category</span> · ${esc(m.cat)}</div><div><span class="mut">Required specialization</span> · ${esc(m.req)}</div><div><span class="mut">Type</span> · ${m.type}</div><div><span class="mut">Difficulty</span> · ${dbadge(m.diff)}</div><div><span class="mut">Deadline</span> · ${dt(m.deadline)} (${dleft(m.deadline)})</div><div><span class="mut">Participants</span> · ${m.n}</div><div><span class="mut">Rewards</span> · ${m.exp} EXP, ${m.rep} reputation</div><div><span class="mut">Deliverables</span> · ${esc(m.deliv)}</div>${m.taker?`<div><span class="mut">Accepted by</span> · ${esc(nameOf(m.taker))}</div>`:''}</div></div>
+  <div class="card"><h3>Actions</h3>${acts.length?`<div class="row" style="margin-bottom:.8rem">${acts.join('')}</div>`:'<p class="mut sm">No actions are available for your role at this stage.</p>'}
+  ${needsNote||u.role==='member'?`<label for="rc">Review comment (required for revisions and rejections)</label><textarea id="rc" placeholder="Write a clear reason"></textarea>`:''}
+  </div></div>
+  <div class="card" style="margin-top:1rem"><h3>History</h3><div class="list">${m.history.map(h=>`<div><div class="sm"><strong>${esc(h.to)}</strong>${h.from?` <span class="mut">from ${esc(h.from)}</span>`:''}</div><div class="mut sm">${esc(h.by)} · ${dt(h.at)}${h.note?` · “${esc(h.note)}”`:''}</div></div>`).join('')||'<p class="mut">No history yet.</p>'}</div></div>`}}
+
+/* ---------- lists ---------- */
+function boardList(){const f=S.f,u=cur();let l=S.missions.filter(m=>m.status==='published').filter(m=>(!f.q||(m.title+m.id).toLowerCase().includes(f.q.toLowerCase()))&&(!f.cat||m.cat===f.cat)&&(f.diff===''||String(m.diff)===f.diff));
+  const k={deadline:(a,b)=>a.deadline-b.deadline,exp:(a,b)=>b.exp-a.exp,rep:(a,b)=>b.rep-a.rep,diffhi:(a,b)=>b.diff-a.diff,difflo:(a,b)=>a.diff-b.diff}[f.sort];return l.sort(k)}
+function missionCard(m){return `<div class="card" style="display:flex;flex-direction:column"><div class="row sb"><span class="mut sm">${m.id}</span><span class="tag">${esc(m.cat)}</span></div>
+  <h3 style="margin-top:.4rem">${esc(m.title)}</h3><p class="mut sm" style="flex:1">${esc(m.desc.length>110?m.desc.slice(0,110)+"…":m.desc)}</p>
+  <div><span class="tag">${dbadge(m.diff)}</span><span class="tag">${m.n} participant(s)</span></div>
+  <p style="margin:.4rem 0"><span class="tag">${m.exp} EXP</span><span class="tag">${m.rep} reputation</span></p>
+  <p class="mut sm">Due ${dt(m.deadline)} · Posted by ${esc(nameOf(m.owner))}</p>
+  <div class="row" style="margin-top:.5rem"><button data-a="go" data-v="mission/${m.id}">View mission</button><button class="gh" data-a="msave" data-v="${m.id}">${wsOf(cur()).ws.saved.includes(m.id)?'Saved':'Save'}</button></div></div>`}
+function refreshList(){const r=route();const l=$('#list');if(!l)return;
+  if(r==='board'){const x=boardList();$('#count').textContent=x.length+' mission(s)';l.innerHTML=x.map(missionCard).join('')||'<p class="mut">No missions match those filters.</p>'}
+  if(r==='directory')dirRender();
+  if(r==='guilds')guildsRender();
+  if(r==='activity')actRender();
+  if(r==='announce')annRender();
+}
+
+/* ---------- actions ---------- */
+const CONFIRM={mrej:'Reject this proposal? The member will be notified with your comment.',mfwd:'Forward to the Guild Master for final approval?',gpub:'Approve and publish this mission to the public board?',grej:'Reject this mission? It will not appear on the board.',complete:'Mark this mission completed and award EXP to the mercenary?'};
+const NEEDNOTE=['mreq','mrej','greq','grej'];
+let pendingNote='';
+function mact(x,id){const m=S.missions.find(v=>v.id===id);const note=($('#rc')?.value||'').trim();
+  if(NEEDNOTE.includes(x)&&note.length<10)return toast('Add a review comment of at least 10 characters.');
+  pendingNote=note;
+  if(CONFIRM[x]||x==='accept'){const q=x==='accept'?`Accept ${m.id}? You will be responsible for delivering it by ${dt(m.deadline)}.`:CONFIRM[x];
+    return modal(`<h2>Please confirm</h2><p>${esc(q)}</p><div class="row" style="justify-content:flex-end;margin-top:1rem"><button data-a="close">Cancel</button><button class="pri" data-a="run" data-x="${x}" data-v="${id}">Confirm</button></div>`)}
+  run(x,id,note)}
+function run(x,id,note){const m=S.missions.find(v=>v.id===id),u=cur();
+  switch(x){
+  case 'mreq':setStatus(m,'revision',u,note);notify(m.owner,'mission',`${m.id} needs revision: ${note}`);break;
+  case 'mrej':setStatus(m,'rejected',u,note);notify(m.owner,'mission',`${m.id} was rejected: ${note}`);break;
+  case 'mfwd':setStatus(m,'forwarded',u,note||'Forwarded for final approval');notify(m.owner,'mission',`${m.id} was forwarded to the Guild Master.`);break;
+  case 'greq':setStatus(m,'gm_revision',u,note);notify(m.owner,'mission',`${m.id} needs revision from the Guild Master: ${note}`);break;
+  case 'grej':setStatus(m,'gm_rejected',u,note);notify(m.owner,'mission',`${m.id} was not approved: ${note}`);break;
+  case 'gpub':setStatus(m,'published',u,'Approved and published');feedPush('Missions',`${m.title} is open`,`${m.id} is now on the mission board.`);notify(m.owner,'approval',`${m.id} was approved and published.`);break;
+  case 'resub':setStatus(m,'pending',u,'Resubmitted with changes');break;
+  case 'accept':m.taker=u.id;setStatus(m,'accepted',u,'Accepted by member');notify(m.owner,'mission',`${nameOf(u.id)} accepted ${m.id}.`);break;
+  case 'complete':{const t=byId(m.taker);const b=t.exp;t.exp+=m.exp;t.rep+=m.rep;t.done+=1;setStatus(m,'completed',u,'Work accepted');feedPush('Members',`${t.name} completed ${m.id}`,`Earned ${m.exp} EXP and ${m.rep} reputation through an accepted mission.`);notify(m.taker,'approval',`${m.id} completed. +${m.exp} EXP.`);
+    break}
+  }
+  close();save();render();toast('Done.')}
+
+function act(a,v){
+  const u=cur();
+  switch(a){
+  case 'wtab':S.wt=v;break;
+  case 'ctab':S.ct=v;break;
+  case 'cnav':if(S.ct==='week')S.cw=(S.cw||0)+parseInt(v,10);else S.cm=(S.cm||0)+parseInt(v,10);break;
+  case 'cday':S.cday=v;break;
+  case 'evopen':if(v.startsWith('M:')){close();location.hash='#/mission/'+v.slice(2);return}eventModal(v.replace(/^E:/,''));return;
+  case 'evnew':eventForm();return;
+  case 'evedit':eventForm(v);return;
+  case 'evsave':{const w=wsOf(cur()).ws,i=w.savedEv.indexOf(v);if(i>=0){w.savedEv.splice(i,1);toast('Removed from your workspace.')}else{w.savedEv.push(v);toast('Saved to your workspace.')}break}
+  case 'tnew':taskForm();return;
+  case 'tedit':taskForm(v);return;
+  case 'tstat':{const [id,st]=v.split('|');const t=wsOf(cur()).ws.tasks.find(x=>x.id===id);if(t)t.status=st;break}
+  case 'ntnew':noteForm();return;
+  case 'ntedit':noteForm(v);return;
+  case 'msave':{const w=wsOf(cur()).ws,i=w.saved.indexOf(v);if(i>=0){w.saved.splice(i,1);toast('Bookmark removed.')}else{w.saved.push(v);toast('Saved to your workspace. This does not accept the mission.')}break}
+  case 'ask':{const [k,id]=v.split('|');askDelete(k,id);return}
+  case 'xok':{const [k,id]=v.split('|');const u=wsOf(cur());
+    if(k==='task')u.ws.tasks=u.ws.tasks.filter(x=>x.id!==id);
+    if(k==='note')u.ws.notes=u.ws.notes.filter(x=>x.id!==id);
+    if(k==='entry')u.pf.entries=u.pf.entries.filter(x=>x.id!==id);
+    if(k==='cancel'){const e=S.events.find(x=>x.id===id);if(!e)break;if(!canEv(u,e))return toast('You do not have permission to cancel this event.');e.status='cancelled';log(`Event cancelled: ${e.title}`);toast('Event cancelled.')}
+    break}
+  case 'pft':S.pft=v;break;
+  case 'pfo':S.pfo[v]=!S.pfo[v];break;
+  case 'pfintro':pfIntroForm();return;
+  case 'pfentnew':pfEntryForm();return;
+  case 'pfachnew':pfAchForm();return;
+  case 'pverify':{const [oid,aid]=v.split('|');const o=byId(oid),me=cur();
+    if(!['manager','gm'].includes(me.role)||!o)return toast('Only managers and the Guild Master can verify achievements.');
+    const a=wsOf(o).pf.ach.find(x=>x.id===aid);if(a){a.kind='verified';a.by=me.name;a.at=Date.now();notify(o.id,'approval',`${a.title} was verified by ${me.name}.`);log(`Achievement verified for ${o.name}`);toast('Achievement verified.')}break}
+  case 'fopen':S.fopen[v]=!S.fopen[v];break;
+  case 'aopen':S.aopen[v]=!S.aopen[v];break;
+  case 'annnew':annForm();return;
+  case 'annread':{const x=S.ann.find(q=>q.id===v);if(x&&!x.readBy.includes(S.sess))x.readBy.push(S.sess);break}
+  case 'annarch':{const x=S.ann.find(q=>q.id===v);if(x){x.status='Archived';log(`Announcement archived: ${x.title}`)}break}
+  case 'hbedit':hbForm();return;
+  case 'repnew':repForm();return;
+  case 'repview':repModal(v);return;
+  case 'rq2':S.rq2=v;break;
+  case 'ract':{const [x,id]=v.split('|');const r=S.reports.find(q=>q.id===id);const u=cur();const note=($('#rrc')?.value||'').trim();
+    if(!r)break;
+    const needNote=['info','escalate','resolve','close'].includes(x);
+    if(needNote&&note.length<10)return toast('Add a note of at least 10 characters.');
+    if(x==='escalate'&&u.role!=='manager')return toast('Only managers escalate reports.');
+    if(x==='close'&&u.role!=='gm')return toast('Only the Guild Master closes reports.');
+    if(x==='resolve'&&r.status==='escalated'&&u.role!=='gm')return toast('The Guild Master decides escalated reports.');
+    const M={start:['review','Under review'],info:['info','Additional information requested'],escalate:['escalated','Escalated'],resolve:['resolved','Resolved'],close:['closed','Closed']};
+    const [st,label]=M[x];r.status=st;r.history.unshift({at:Date.now(),by:u.name,status:label,note});
+    notify(r.from,'announce',`Your report ${r.id} is now: ${label}.`);log(`${r.id}: ${label}`);toast('Report updated.');break}
+  case 'newguild':S.editApp=null;close();save();location.hash='#/guildnew';return;
+  case 'appedit':S.editApp=v;close();save();location.hash='#/guildnew';return;
+  case 'appview':appModal(v,false);return;
+  case 'appreview':appModal(v,true);return;
+  case 'aact':{const [x,id]=v.split('|');const app=S.guildApps.find(a=>a.id===id);const note=($('#arc')?.value||'').trim();
+    if((x==='revise'||x==='reject')&&note.length<10)return toast('Add a comment of at least 10 characters.');
+    pendingNote=note;modal(`<h2>Please confirm</h2><p>${esc(confirmText(x,app))}</p><div class="row" style="justify-content:flex-end;margin-top:1rem"><button data-a="close">Cancel</button><button class="${x==='reject'?'dng':'pri'}" data-a="arun" data-v="${x}|${id}">Confirm</button></div>`);return}
+  case 'arun':{const [x,id]=v.split('|');close();runApp(x,id,pendingNote);return}
+  case 'gsubmit':{const d=S.pendingApp;if(!d){close();return}const now=Date.now(),by=sess().name;
+    const f={name:d.name.trim(),tag:d.tag.toUpperCase(),desc:d.desc.trim(),ptype:d.ptype,purpose:d.purpose.trim(),spec:d.spec,sec:d.sec,community:d.community.trim(),size:d.size,rules:d.rules.trim(),extra:(d.extra||'').trim(),emblem:d.emblem||null};
+    if(d.editId){const a=S.guildApps.find(x=>x.id===d.editId);Object.assign(a,f,{status:'pending'});a.history.unshift({at:now,by,status:'Pending review',note:'Resubmitted with revisions'})}
+    else{const id='GA-'+(1000+S.guildApps.length+1);S.guildApps.unshift({id,applicant:S.sess,submitted:now,...f,status:'pending',history:[{at:now,by,status:'Pending review',note:'Application submitted'}]});notify(S.sess,'guild',`Guild application ${id} is pending review.`)}
+    const shown=d.editId||('GA-'+(1000+S.guildApps.length));
+    S.pendingApp=null;S.editApp=null;emblemData=null;log(`Guild application ${shown} submitted`);save();
+    modal(`<h2>Application submitted</h2><p>Application ${shown} is now pending review. Track its status in My applications on the Guilds page.</p><div class="row" style="justify-content:flex-end;margin-top:1rem"><button class="pri" data-a="go" data-v="guilds">Go to Guilds</button></div>`);
+    return}
+  case 'gjoin':{const g=gById(v),m=sess();if(m.guild)return toast('Leave your current guild before applying.');
+    g.requests=g.requests||[];if(g.requests.some(r=>r.uid===m.id&&r.status==='pending'))return toast('Your request is already pending.');
+    g.requests.push({uid:m.id,name:m.name,at:Date.now(),status:'pending'});
+    const leader=byId(g.leaderId)||S.users.find(x=>x.name===g.leader);if(leader)notify(leader.id,'guild',`${m.name} asked to join ${g.name}.`);toast('Request sent to the Guild Leader.');break}
+  case 'gacc':case 'gdec':{const [gid,uid]=v.split('|');const g=gById(gid),m=sess();
+    if(!(g.leaderId===m.id||g.leader===m.name))return toast('Only the Guild Leader can manage requests.');
+    const r=(g.requests||[]).find(x=>x.uid===uid);if(!r)break;
+    if(a==='gacc'){r.status='accepted';byId(uid).guild=gid;notify(uid,'guild',`Your request to join ${g.name} was accepted.`);toast('Member accepted.')}
+    else{r.status='declined';notify(uid,'guild',`Your request to join ${g.name} was declined.`);toast('Request declined.')}
+    break}
+  case 'gt':S.gt=v;break;
+  case 'ft':S.ft=v;break;
+  case 'more':if(v==='dir')S.dl=(S.dl||12)+12;else S.gl=(S.gl||12)+12;refreshList();return;
+  case 'prof':S.pView=v;S.pt='personal';profileModal(v);return;
+  case 'ptab':S.pt=v;profileModal(S.pView);return;
+  case 'nopen':S.nopen[v]=!S.nopen[v];{const n=S.notes.find(x=>x.id==v);if(n)n.read=true}break;
+  case 'go':close();location.hash='#/'+v;return;
+  case 'close':close();return;
+  case 'menu':$('#dd')?.classList.toggle('open');return;
+  case 'collapse':S.col=!S.col;break;
+  case 'logout':S.sess=null;S.adm=null;sessionStorage.removeItem('mg-tab');location.hash='#/login';break;
+  case 'forgot':toast('Password reset is available after Phase 2 (Supabase Auth).');return;
+  case 'mt':S.mt=v;break;
+  case 'rq':S.rq=v;break;
+  case 'lb':S.lb=v;break;
+  case 'nt':S.nt=v;break;
+  case 'at':S.at=v;break;
+  case 'note':{const n=S.notes.find(x=>x.id==v);if(n)n.read=!n.read;break}
+  case 'readall':notesFor().forEach(n=>n.read=true);toast('All notifications marked read.');break;
+  case 'gsel':S.gsel=v;break;
+  case 'join':{const g=S.guilds.find(x=>x.id===v);sess().guild=g.id;notify(sess().id,'guild',`You joined ${g.name}.`);log(`Joined ${g.name}`);toast('Joined '+g.name+'.');break}
+  case 'leave':{const g=S.guilds.find(x=>x.id===v);sess().guild=null;notify(sess().id,'guild',`You left ${g.name}.`);toast('You left the guild.');break}
+  case 'resub':run('resub',v,'');return;
+  case 'accept':mact('accept',v);return;
+  case 'submitw':{const m=S.missions.find(x=>x.id===v);modal(`<h2>Submit work</h2><p class="mut sm">${m.id} · ${esc(m.title)}</p><form data-form="submitw" data-v="${v}" novalidate><label for="wn">Summary and deliverables (at least 30 characters)</label><textarea id="wn" name="notes"></textarea><div class="err" data-e="notes"></div><label for="wl">Link (optional)</label><input id="wl" name="link" placeholder="https://"><div class="err" data-e="link"></div><div class="row" style="justify-content:flex-end;margin-top:1rem"><button type="button" data-a="close">Cancel</button><button class="pri" type="submit">Submit for review</button></div></form>`);return}
+  case 'editprof':{const x=sess();modal(`<h2>Edit profile</h2><form data-form="profile" novalidate><label for="es">Primary field of expertise</label><select id="es" name="spec">${SPEC.map(s=>`<option ${s===x.spec?'selected':''}>${esc(s)}</option>`).join('')}</select><label for="eb">Biography</label><textarea id="eb" name="bio" maxlength="200">${esc(x.bio)}</textarea><div class="err" data-e="bio"></div><div class="row" style="justify-content:flex-end;margin-top:1rem"><button type="button" data-a="close">Cancel</button><button class="pri" type="submit">Save changes</button></div></form>`);return}
+  case 'acceptinv':toast('Account creation is available after Phase 2 (Supabase Auth).');break;
+  case 'cancelsw':toast('Switch cancelled.');return;
+  }
+  close();save();render();
+}
+
+/* ---------- forms ---------- */
+document.addEventListener('submit',e=>{
+  const f=e.target;if(!f.dataset.form)return;e.preventDefault();
+  const d=Object.fromEntries(new FormData(f));
+  f.querySelectorAll('.err').forEach(x=>x.textContent='');
+  let ok=true;const bad=(k,m)=>{setErr(f,k,m);ok=false};
+  const form=f.dataset.form;
+  if(['login','adminlogin','register'].includes(form)){bad('email','Sign-in and registration are not available yet. Supabase authentication is added in Phase 2.');return}
+  if(form==='propose'){
+    if(d.title.trim().length<5)bad('title','Use at least 5 characters.');
+    if(d.desc.trim().length<40)bad('desc','Describe the mission in at least 40 characters.');
+    if(!d.cat)bad('cat','Choose a category.');
+    if(!d.req)bad('req','Choose a required specialization.');
+    const days=Math.ceil((new Date(d.deadline).getTime()-Date.now())/DAY);
+    if(!d.deadline||isNaN(days)||days<1)bad('deadline','Choose a date at least one day away.');
+    const n=parseInt(d.n,10);if(!(n>=1&&n<=20))bad('n','Between 1 and 20 participants.');
+    if(d.deliv.trim().length<10)bad('deliv','Describe the deliverables.');
+    const exp=parseInt(d.exp,10),rep=parseInt(d.rep,10);if(!(exp>=0&&exp<=2000))bad('exp','0 to 2000 EXP.');if(!(rep>=0&&rep<=300))bad('rep','0 to 300 reputation.');
+    if(!ok)return;
+    const id='CM-'+(1100+S.missions.length);
+    const m={id,title:d.title.trim(),desc:d.desc.trim(),cat:d.cat,req:d.req,type:d.type,diff:parseInt(d.diff,10),exp,rep,deadline:new Date(d.deadline).getTime(),n,deliv:d.deliv.trim(),instr:(d.instr||'').trim(),owner:S.sess,status:'pending',taker:null,created:Date.now(),history:[{at:Date.now(),by:sess().name,from:'',to:LBL.pending,note:'Proposal submitted'}]};
+    S.missions.unshift(m);log(`${id} proposal submitted`);notify(S.sess,'mission',`Your proposal ${id} is waiting for manager review.`);save();location.hash='#/mine';toast('Proposal submitted for review.');return;
+  }
+  if(form==='submitw'){const id=f.dataset.v;
+    if(d.notes.trim().length<30)bad('notes','Add at least 30 characters.');
+    if(d.link&&!/^https?:\/\/\S+$/.test(d.link))bad('link','Use a full link starting with https://');
+    if(!ok)return;const m=S.missions.find(x=>x.id===id);setStatus(m,'submitted',cur(),d.notes.trim());notify(m.owner,'mission',`Work submitted for ${m.id}.`);close();save();render();toast('Work submitted.');return}
+  if(form==='createadmin'){bad('name','Administrator account creation is available after Phase 2 (Supabase Auth).');return}
+  if(form==='invite'){
+    const email=(d.email||'').trim().toLowerCase();
+    if(!/^\S+@\S+\.\S+$/.test(email))bad('email','Enter a valid email address.');
+    else if(S.users.some(x=>x.email===email)||S.invites.some(i=>i.email===email&&i.status==='Sent'))bad('email','An account or pending invitation already exists for this email.');
+    if(!d.name||d.name.trim().length<3)bad('name','Enter the person\u2019s name.');
+    if(!ok)return;
+    S.invites.unshift({id:Date.now(),email,name:d.name.trim(),status:'Sent',by:cur().name,at:Date.now()});log(`Manager invitation sent to ${email}`);save();render();toast('Invitation sent.');return;
+  }
+  if(form==='guildapp'){
+    const sec=[...f.querySelectorAll('[name=sec]:checked')].map(x=>x.value);
+    if((d.name||'').trim().length<3)bad('name','Use 3 to 40 characters.');
+    if(!/^[A-Za-z0-9]{2,5}$/.test(d.tag||''))bad('tag','Use 2 to 5 letters or numbers.');
+    else if(S.guilds.some(g=>tagOf(g)===d.tag.toUpperCase()))bad('tag','That tag is already in use.');
+    if((d.desc||'').trim().length<60)bad('desc','Write at least 60 characters.');
+    if(!d.ptype)bad('ptype','Choose a purpose category.');
+    if((d.purpose||'').trim().length<80)bad('purpose','Explain the objectives in at least 80 characters.');
+    if(!d.spec)bad('spec','Choose a primary specialization.');
+    if(sec.includes(d.spec))bad('sec','Secondary specializations must differ from the primary one.');
+    if(sec.length>3)bad('sec','Choose up to three.');
+    if(!(d.community||'').trim())bad('community','Describe the intended community.');
+    const size=parseInt(d.size,10);if(!(size>=2&&size<=200))bad('size','Enter a number from 2 to 200.');
+    if((d.rules||'').trim().length<30)bad('rules','Write at least 30 characters of guidelines.');
+    if(!ok)return;
+    if(!S.editApp&&S.guildApps.some(a=>a.applicant===S.sess&&a.status==='pending'))return toast('You already have an application under review.');
+    S.pendingApp={...d,sec,size,emblem:emblemData,editId:S.editApp};
+    modal(`<h2>Submit guild proposal?</h2><p>${esc(d.name.trim())} [${esc(d.tag.toUpperCase())}] will be sent to the Guild Master for review. You can track its status on the Guilds page.</p><div class="row" style="justify-content:flex-end;margin-top:1rem"><button data-a="close">Cancel</button><button class="pri" data-a="gsubmit">Confirm submission</button></div>`);
+    return;
+  }
+  if(form==='announce'){
+    if((d.title||'').trim().length<5)bad('title','Use at least 5 characters.');
+    if(!ANN_CATS.includes(d.cat))bad('cat','Choose a category.');
+    if((d.body||'').trim().length<30)bad('body','Write at least 30 characters.');
+    if(!ok)return;
+    const a={id:'A'+Date.now(),title:d.title.trim(),cat:d.cat,body:d.body.trim(),author:cur().name,at:Date.now(),priority:d.priority==='High'?'High':'Normal',status:'Published',readBy:[]};
+    S.ann.unshift(a);feedPush('Announcements',a.title,a.body.slice(0,120));
+    if(a.priority==='High')S.users.forEach(x=>notify(x.id,'announce',`Important notice: ${a.title}`));
+    log(`Announcement published: ${a.title}`);close();save();render();toast('Announcement published.');return;
+  }
+  if(form==='handbook'){
+    const bad2=S.hb.sections.find(x=>((d['s_'+x.id]||'').trim().length<20));
+    if(bad2)return bad('s_'+bad2.id,'Each section needs at least 20 characters.');
+    S.hb.sections.forEach(x=>{x.body=d['s_'+x.id].trim()});S.hb.rev=Date.now();log('Organization handbook revised');close();save();render();toast('Handbook updated.');return;
+  }
+  if(form==='report'){
+    if(!REP_CATS.includes(d.cat))bad('cat','Choose a report category.');
+    if((d.subject||'').trim().length<5)bad('subject','Use at least 5 characters.');
+    if((d.desc||'').trim().length<40)bad('desc','Describe the issue in at least 40 characters.');
+    if(!ok)return;
+    const id='RP-'+(1000+S.reports.length+1),now=Date.now();
+    S.reports.unshift({id,cat:d.cat,subject:d.subject.trim(),desc:d.desc.trim(),ref:(d.ref||'').trim(),evidence:(d.evidence||'').trim(),from:S.sess,at:now,status:'submitted',history:[{at:now,by:'Reporter',status:'Submitted',note:''}]});
+    S.users.filter(x=>['manager','gm'].includes(x.role)).forEach(x=>notify(x.id,'announce',`New confidential report ${id} is waiting for review.`));
+    log(`${id} submitted`);close();save();render();modal(`<h2>Report submitted</h2><p>Report ${id} is now Submitted. Only authorized reviewers can see its details. You will receive a notification when its status changes.</p><div class="row" style="justify-content:flex-end;margin-top:1rem"><button class="pri" data-a="close">Done</button></div>`);return;
+  }
+  if(form==='task'){
+    if((d.title||'').trim().length<3)bad('title','Use at least 3 characters.');
+    if(d.due&&!/^\d{4}-\d{2}-\d{2}$/.test(d.due))bad('due','Use a valid date.');
+    if(!ok)return;
+    const w=wsOf(cur()).ws,rec={title:d.title.trim(),desc:(d.desc||'').trim(),pri:['Low','Normal','High'].includes(d.pri)?d.pri:'Normal',due:d.due||'',status:TSTAT[d.status]?d.status:'not'};
+    if(f.dataset.v){Object.assign(w.tasks.find(x=>x.id===f.dataset.v),rec)}else w.tasks.push({id:'T'+Date.now(),...rec,created:Date.now()});
+    close();save();render();toast('Task saved.');return;
+  }
+  if(form==='note'){
+    if((d.title||'').trim().length<2)bad('title','Use at least 2 characters.');
+    if((d.body||'').trim().length<5)bad('body','Write at least 5 characters.');
+    if(!ok)return;
+    const w=wsOf(cur()).ws,rec={title:d.title.trim(),tag:(d.tag||'').trim().slice(0,20),body:d.body.trim()};
+    if(f.dataset.v){Object.assign(w.notes.find(x=>x.id===f.dataset.v),rec)}else w.notes.push({id:'N'+Date.now(),...rec,at:Date.now()});
+    close();save();render();toast('Note saved.');return;
+  }
+  if(form==='event'){
+    const u=cur(),ex=f.dataset.v?S.events.find(x=>x.id===f.dataset.v):null;
+    if(ex&&!canEv(u,ex))return toast('You do not have permission to edit this event.');
+    if((d.title||'').trim().length<3)bad('title','Use at least 3 characters.');
+    if(!d.date)bad('date','Choose a date.');
+    if(!d.start||!d.end||d.end<=d.start)bad('end','The end time must be after the start time.');
+    if(!EVT_CATS.includes(d.cat))bad('cat','Choose a category.');
+    if(d.guild&&!guildOptions(u).some(g=>g.id===d.guild))bad('guild','You can only relate events to guilds you lead.');
+    if(!ok)return;
+    const rec={title:d.title.trim(),desc:(d.desc||'').trim(),date:d.date,start:d.start,end:d.end,cat:d.cat,guild:d.guild||null,mission:d.mission||null,loc:(d.loc||'').trim()};
+    if(ex){Object.assign(ex,rec);log(`Event updated: ${rec.title}`)}
+    else{S.events.push({id:'E'+Date.now(),...rec,org:u.id,status:'active'});feedPush('Events',rec.title,`${rec.date} · ${rec.start}`);log(`Event created: ${rec.title}`)}
+    close();save();render();toast('Event saved.');return;
+  }
+  if(form==='pfintro'){
+    const u=wsOf(cur());
+    if((d.intro||'').length>280)bad('intro','Keep it under 280 characters.');
+    if(!VIS[d.vis])bad('vis','Choose a visibility setting.');
+    if(!ok)return;
+    u.pf.intro=(d.intro||'').trim();u.pf.skills=(d.skills||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,12);u.pf.vis=d.vis;
+    close();save();render();toast('Portfolio updated.');return;
+  }
+  if(form==='pfentry'){
+    const u=wsOf(cur());
+    if((d.title||'').trim().length<3)bad('title','Use at least 3 characters.');
+    if((d.desc||'').trim().length<20)bad('desc','Describe the project in at least 20 characters.');
+    if(!PFCATS.includes(d.cat))bad('cat','Choose a category.');
+    if(!d.date)bad('date','Choose a completion date.');
+    if(!PFSTAT.includes(d.status))bad('status','Choose a status.');
+    if(d.link&&!/^https?:\/\/\S+$/.test(d.link))bad('link','Use a full link starting with https://');
+    if(!ok)return;
+    u.pf.entries.unshift({id:'P'+Date.now(),title:d.title.trim(),desc:d.desc.trim(),cat:d.cat,role:(d.role||'').trim(),skills:(d.skills||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,10),date:d.date,status:d.status,link:(d.link||'').trim()});
+    close();save();render();toast('Project added.');return;
+  }
+  if(form==='pfach'){
+    const u=wsOf(cur());
+    if((d.title||'').trim().length<4)bad('title','Use at least 4 characters.');
+    if(!ok)return;
+    u.pf.ach.unshift({id:'AC'+Date.now(),title:d.title.trim(),kind:'self',at:Date.now()});
+    close();save();render();toast('Added as self-reported.');return;
+  }
+  if(form==='profile'){
+    if((d.bio||'').length>200)return bad('bio','Keep it under 200 characters.');
+    Object.assign(sess(),{spec:d.spec,bio:d.bio.trim()});close();save();render();toast('Profile updated.');
+  }
+});
+
+/* ---------- inputs & clicks ---------- */
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='rb'){$('#bc').textContent=t.value.length+'/200';return}
+  if(t.dataset.f){S.f[t.dataset.f]=t.value;S.dl=12;S.gl=12;save();refreshList()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.name==='emblem'){const f=t.files&&t.files[0];if(!f)return;if(f.size>150000){emblemData=null;t.value='';toast('Choose an image under 150 KB.');return}
+    const rd=new FileReader();rd.onload=()=>{emblemData=rd.result;toast('Emblem ready.')};rd.readAsDataURL(f);return}
+  if(t.dataset.pref){S.prefs[t.dataset.pref]=t.checked;save();toast('Preference saved.');return}
+  if(t.dataset.rank){const x=byId(t.dataset.rank);if(!['gm','sysadmin'].includes(cur().role)){toast('Only the Guild Master or System Administrator can set ranks.');render();return}
+    x.rank=t.value;log(`${x.name} rank set to ${RANK_LET.find(r=>r[0]===t.value)[1]}`);save();toast('Rank updated.');render();return}
+  if(t.dataset.role){const x=byId(t.dataset.role);const was=x.role;
+    if(cur().role!=='sysadmin'||x.id===S.sess){toast('Only the System Administrator can change roles, and never their own.');render();return}
+    if(was==='sysadmin'&&t.value!=='sysadmin'&&S.users.filter(v=>v.role==='sysadmin').length<=1){toast('The last System Administrator cannot be demoted.');render();return}
+    x.role=t.value;log(`${x.name} role changed to ${ROLE[t.value]}`);save();toast('Role updated.');render();return}
+  if(['ntag','adays','ag'].includes(t.dataset.f)){S.f[t.dataset.f]=t.value;save();render();return}
+  if(t.tagName==='SELECT'&&t.dataset.f){S.f[t.dataset.f]=t.value;S.dl=12;S.gl=12;save();refreshList()}
+});
+document.addEventListener('click',e=>{
+  const ey=e.target.closest('[data-eye]');
+  if(ey){const i=ey.parentElement.querySelector('input');const show=i.type==='password';i.type=show?'text':'password';ey.innerHTML=show?EYE_OFF:EYE;ey.setAttribute('aria-label',show?'Hide password':'Show password');return}
+  const t=e.target.closest('[data-a]');
+  if(!t){const dd=$('#dd');if(dd&&!e.target.closest('.menu'))dd.classList.remove('open');return}
+  if(t.dataset.a==='forgot'||t.dataset.a==='go'||t.dataset.a==='menu')e.preventDefault();
+  if(t.dataset.a==='mact')return mact(t.dataset.x,t.dataset.v);
+  if(t.dataset.a==='run')return run(t.dataset.x,t.dataset.v,pendingNote);
+  if(t.dataset.a==='accept')return mact('accept',t.dataset.v);
+  if(t.dataset.a==='submitw')return act('submitw',t.dataset.v);
+  act(t.dataset.a,t.dataset.v);
+});
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+/* ---------- router ---------- */
+function route(){return location.hash.replace(/^#\/?/,'')||'landing'}
+function setRoot(html){const old=$('.snav'),st=old?old.scrollTop:0;$('#root').innerHTML=html;const ns=$('.snav');if(ns){ns.style.scrollBehavior='auto';ns.scrollTop=st;ns.style.scrollBehavior=''}}
+function render(){
+  const r=route();
+  if(!S.sess){if(!PUB[r]){location.hash='#/login';return}$('#root').innerHTML=PUB[r]();return}
+  if(PUB[r]){location.hash='#/dashboard';return}
+  const u=cur();
+  if(r.startsWith('portfolio/')){if(u.role==='sysadmin'){location.hash='#/dashboard';return}const p=portfolioView(r.slice(10));setRoot(shell('portfolio',p.t,p.b));return}
+  if(r.startsWith('guild/')){if(u.role==='sysadmin'){location.hash='#/dashboard';return}const p=guildPage(r.slice(6));setRoot(shell('guilds',p.t,p.b));return}
+  if(r==='guildnew'){if(u.role==='sysadmin'){location.hash='#/dashboard';return}const p=V.guildnew();setRoot(shell('guilds',p.t,p.b));return}
+  if(r.startsWith('mission/')){const p=missionPage(r.slice(8));setRoot(shell('mission/',p.t,p.b));return}
+  const page=PAGES.find(p=>p[0]===r);
+  if(!page||!page[3].includes(u.role)){location.hash='#/dashboard';return}
+  const p=V[r]();
+  setRoot(shell(r,p.t,p.b));
+  if(r==='dashboard'){remindEvents();$('main').insertAdjacentHTML('beforeend',upcomingBlock())}
+  refreshList();
+}
+window.addEventListener('hashchange',render);
+if(!location.hash)location.hash=S.sess?'#/dashboard':'#/landing';
+render();
+</script>
+</body>
+</html>
